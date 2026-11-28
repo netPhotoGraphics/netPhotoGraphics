@@ -58,9 +58,7 @@ if (!defined('SORT_FLAG_CASE')) {
 if (!defined('SORT_NATURAL')) {
 	define('SORT_NATURAL', 0);
 }
-if (!defined('SORT_LOCALE_STRING')) {
-	define('SORT_LOCALE_STRING', 0);
-}
+
 define('NEWLINE', "\n");
 
 define('SCRIPTPATH', str_replace('\\', '/', dirname(__DIR__)));
@@ -325,10 +323,10 @@ define('HIGH_VOLTAGE_SIGN', '<span class="font_icon">&#x26A1;</span>');
 define('IMAGE_FOLDER', '<span class="font_icon" style="font-size: large;">&#x1F5BC;</span>');
 define('IMAGE_FOLDER_DYNAMIC', '<span class="font_icon" style="color: lightgray; font-size: large;">&#x1F5BC;</span>');
 define('INFORMATION_BLUE', '<span class="font_icon" style="color: blue; font-family: Times New Roman; font-size: large;">&#8505;</span>');
-define('INSTALL', '<span class="font_icon"><img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/install_icon.png" /></span>');
+define('INSTALL', '<span class="font_icon"><img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/install_icon.png" alt="" /></span>');
 define('KEY_RED', '<span class="font_icon" style="color: red;">&#128273;</span>');
-define('LOCK', '<span class="font_icon"><img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/lock_icon.png" /></span>');
-define('LOCK_OPEN', '<span class="font_icon"><img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/lock_open_icon.png" /></span>');
+define('LOCK', '<span class="font_icon"><img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/lock_icon.png" alt="" /></span>');
+define('LOCK_OPEN', '<span class="font_icon"><img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/lock_open_icon.png" alt="" /></span>');
 define('MAGNIFY', '<span class="font_icon; font-size: large;">&#x1F50D;</span>');
 define('MENU_SYMBOL', '&#9776;');
 define('NO_ENTRY', '<span class="font_icon" style="color: red;">&#9940;</span>');

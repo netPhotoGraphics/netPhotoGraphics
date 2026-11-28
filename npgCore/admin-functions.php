@@ -1790,18 +1790,23 @@ function printAdminHeader($tab, $subtab = NULL) {
 			switch ($tagsort) {
 				case 'language':
 					$order = '`language` DESC,`name` COLLATE ' . UTF8MB4_AS_DISPLAY_COLLATION;
+					$field = ['language' => 'true'];
 					break;
 				case 'recent':
 					$order = '`id` DESC';
+					$field = null;
 					break;
 				case 'mostused':
 					$order = '`count` DESC';
+					$field = null;
 					break;
 				case 'private':
 					$order = '`private` DESC, `name` COLLATE ' . UTF8MB4_AS_DISPLAY_COLLATION;
+					$field = ['private' => true, 'tag' => false];
 					break;
 				default:
 					$order = '`name` COLLATE ' . UTF8MB4_AS_DISPLAY_COLLATION;
+					$field = ['tag' => false];
 					break;
 			}
 			$masters = $translations = $_admin_ordered_taglist = $languages = array();
@@ -1838,7 +1843,11 @@ function printAdminHeader($tab, $subtab = NULL) {
 					}
 				}
 			}
+			if ($field) {
+				$_admin_ordered_taglist = sortMultiArray($_admin_ordered_taglist, $field);
+			}
 		}
+
 		return $_admin_ordered_taglist;
 	}
 

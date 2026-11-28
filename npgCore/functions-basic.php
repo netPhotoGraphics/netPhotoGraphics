@@ -124,7 +124,16 @@ function npgShutDownFunction() {
 	}
 	$error = error_get_last();
 
-	if ($error && !in_array($error['type'], array(E_WARNING, E_CORE_WARNING, E_COMPILE_WARNING, E_USER_WARNING, E_NOTICE, E_USER_NOTICE))) {
+	if ($error && !in_array($error['type'], array(
+							E_WARNING,
+							E_CORE_WARNING,
+							E_COMPILE_WARNING,
+							E_USER_WARNING,
+							E_NOTICE,
+							E_USER_NOTICE,
+							E_DEPRECATED,
+							E_USER_DEPRECATED
+					))) {
 		$file = str_replace('\\', '/', $error['file']);
 		preg_match('~(.*)/(' . USER_PLUGIN_FOLDER . '|' . PLUGIN_FOLDER . ')~', $file, $matches);
 		if (isset($matches[2])) {
@@ -534,6 +543,16 @@ function mkdir_recursive($pathname, $mode) {
 		mkdir_recursive(dirname($pathname), $mode);
 	}
 	return is_dir($pathname) || mkdir($pathname, $mode);
+}
+
+function rmlink($link) {
+	$e = error_reporting(0);
+	chmod($link, 0777);
+	//	some systems treat links to a folder as a file,
+	//	some treat them as directories so we try both
+	$success = unlink($link) || rmdir($link);
+	error_reporting($e);
+	return $success;
 }
 
 function array_map_recursive(callable $func, array $array) {

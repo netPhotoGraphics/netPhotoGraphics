@@ -11,6 +11,7 @@
 setupLog(gettext('Set default options'), true);
 
 require_once(CORE_SERVERPATH . 'admin-globals.php');
+
 if (CURL_ENABLED) {
 	require (CORE_SERVERPATH . 'lib-CURL.php');
 }
@@ -244,8 +245,9 @@ foreach ($plugins as $key => $extension) {
 
 setOption('deleted_deprecated_plugins', serialize($deprecatedDeleted));
 
-setOption('known_themes', serialize(array())); //	reset known themes
+$knownThemes = [];
 foreach ($themes as $key => $theme) {
+	$knownThemes[$theme] = $theme;
 	if (protectedTheme($theme)) {
 		unset($themes[$key]);
 	} else {
@@ -255,6 +257,7 @@ foreach ($themes as $key => $theme) {
 		$deprecated = true;
 	}
 }
+setOption('known_themes', serialize($knownThemes)); //	reset known themes
 
 $salt = 'abcdefghijklmnopqursuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~!@#$%^&*()_+-={}[]|;,.<>?/';
 $list = range(0, strlen($salt) - 1);
@@ -447,11 +450,7 @@ if (SYMLINK && !npgFunctions::hasPrimaryScripts()) {
 			$p = SERVERPATH . '/' . THEMEFOLDER . '/' . $theme;
 			if (is_link($p)) {
 				if (!realpath($p)) { //	theme removed from master install
-					if (is_dir($p)) {
-						rmdir($p);
-					} else {
-						unlink($p);
-					}
+					rmlink($p);
 				}
 			}
 		}

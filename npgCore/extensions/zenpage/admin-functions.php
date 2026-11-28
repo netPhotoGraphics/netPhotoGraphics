@@ -1095,7 +1095,7 @@ function printCategoryCheckboxListEntry($cat, $articleid, $option, $class = '') 
 	$catname = $cat->getTitle();
 	$catlink = $cat->getTitlelink();
 	if ($cat->getPassword()) {
-		$protected = '<img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/lock_icon.png" />';
+		$protected = '<img src="' . WEBPATH . '/' . CORE_FOLDER . '/images/lock_icon.png" alt="" />';
 	} else {
 		$protected = '';
 	}
@@ -1386,17 +1386,17 @@ function zenpageJSCSS() {
 function printZenpageIconLegend() {
 	?>
 	<ul class="iconlegend">
-		<li>
-			<?php
-			if (GALLERY_SECURITY == 'public') {
-				?>
+		<?php
+		if (GALLERY_SECURITY == 'public') {
+			?>
+			<li>
 				<?php echo LOCK; ?>
 				<?php echo LOCK_OPEN; ?>
 				<?php echo gettext("has/does not have password"); ?>
-				<?php
-			}
-			?>
-		</li>
+			</li>
+			<?php
+		}
+		?>
 		<li><?php echo CLIPBOARD . ' ' . gettext("pick source"); ?></li>
 		<li>
 			<?php echo CHECKMARK_GREEN; ?>

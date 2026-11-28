@@ -35,6 +35,10 @@ $fullLog = !$nolog && (isset($_GET['fullLog']) || $icon == 2);
 $theme = sanitize($_REQUEST['theme']);
 if ($icon == 2) {
 	$name = '<s>' . $theme . '</s>';
+	if ($_gallery->getCurrentTheme() == $theme) {
+		require_once(PLUGIN_SERVERPATH . 'deprecated-functions.php');
+		deprecated_functions::deprecationMessage(sprintf(gettext('The <code>Current Theme</code> %1$s is deprecated.'), $theme));
+	}
 } else {
 	$name = $theme;
 }
