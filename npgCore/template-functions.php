@@ -4538,7 +4538,12 @@ function getCodeblock($number = 1, $object = NULL) {
 			$object = $_CMS_current_page;
 		}
 		if (in_context(ZENPAGE_NEWS_ARTICLE)) {
-			$object = $_CMS_current_article;
+			//	News articles are different:
+			//	an article in a protected category can still be displayed as a single article or in the news list
+			//	so need access rights check
+			if ($_CMS_current_article->checkAccess()) {
+				$object = $_CMS_current_article;
+			}
 		}
 	}
 	if (!is_object($object)) {
