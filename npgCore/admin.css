@@ -3807,3 +3807,50 @@ form[style*="float: right"][style*="padding-right"] {
 	width: 100%;
 	max-width: 100%;
 }
+
+/* Pages list (title + owner + publish date + expire date): fixed columns that line up on every nesting level,
+   the title takes the remaining width and may wrap instead of the hit counter being pushed to a second line */
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) {
+	display: flex;
+	align-items: center;
+	height: auto;
+	min-height: 50px;
+}
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) > * {
+	float: none;
+}
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_handle {
+	flex: 0 0 auto;
+	padding-top: 0;
+}
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_title {
+	flex: 1 1 0;
+	min-width: 8em;
+	width: auto;
+	height: auto;
+	padding: 4px 1em 4px 5px;
+}
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra {
+	flex: 0 0 auto;
+	padding: 0 0 0 1em;
+	white-space: nowrap;
+}
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra:nth-child(3) { width: 7em; overflow: hidden; text-overflow: ellipsis; }
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra:nth-child(4),
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra:nth-child(5) { width: 10.5em; }
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra > span { top: 0; }
+.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_iconwrapper {
+	flex: 0 0 auto;
+	margin-left: auto;
+	padding: 0 0 0 1.5em;
+	white-space: nowrap;
+}
+@media (max-width: 1500px) {
+	.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra:nth-child(3) { display: none; }
+}
+@media (max-width: 1200px) {
+	.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra:nth-child(5) { display: none; }
+}
+@media (max-width: 950px) {
+	.page-list_row:has(> .page-list_extra + .page-list_extra + .page-list_extra) .page-list_extra:nth-child(n+4) { display: none; }
+}
