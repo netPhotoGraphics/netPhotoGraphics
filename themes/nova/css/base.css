@@ -259,6 +259,7 @@ button.npgButton[type="submit"] .font_icon, button.npgButton[type="submit"] .but
 /* login form: the "Show" (password) checkbox sits above the field instead of on the frame of the box */
 #loginform .show_checkbox { float: none; position: static; display: block; height: auto; margin: -.45rem 0 .25rem; line-height: 1.1; text-align: right; font-size: .9rem; font-weight: 500; }
 #loginform .show_checkbox input { margin: 0 .3rem 0 0; vertical-align: middle;}
+#loginform .logon_link a { cursor: pointer; }
 
 input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="url"],
 input[type="number"], input:not([type]), textarea, select {
