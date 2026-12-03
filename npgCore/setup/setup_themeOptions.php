@@ -61,7 +61,7 @@ if (!empty($requirePath)) {
 		$_current_admin_obj = $_authority->getMasterUser(); //	option interface can presume logged in
 		$_loggedin = $_current_admin_obj->getRights();
 	}
-	$optionHandler = new ThemeOptions(true);
+	$optionHandler = new ThemeOptions();
 	setThemeOption('constructed', 1, NULL, $theme); //	mark the theme "constructed"
 	@ob_end_clean(); //	Flush any unwanted output
 

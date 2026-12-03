@@ -38,7 +38,7 @@ if (isset($_GET['action'])) {
 					$opthandler = SERVERPATH . '/' . THEMEFOLDER . '/' . $newtheme . '/themeoptions.php';
 					if (file_exists($opthandler)) {
 						require_once($opthandler);
-						$opt = new ThemeOptions(true); //	prime the default options!
+						$opt = new ThemeOptions(); //	prime the default options!
 					}
 					/* set any "standard" options that may not have been covered by the theme */
 					standardThemeOptions($newtheme, $_set_theme_album);

@@ -1046,7 +1046,7 @@ class AlbumBase extends MediaObject {
 				//prime the options
 				$_set_theme_album = $this;
 				require_once($requirePath);
-				$optionHandler = new ThemeOptions(true);
+				$optionHandler = new ThemeOptions();
 				setThemeOption('constructed', 1, $this, $theme);
 			}
 		}

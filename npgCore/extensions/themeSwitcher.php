@@ -123,7 +123,7 @@ class themeSwitcher {
 			$opthandler = SERVERPATH . '/' . THEMEFOLDER . '/' . $theme . '/themeoptions.php';
 			if (file_exists($opthandler)) {
 				require_once($opthandler);
-				$opt = new ThemeOptions(true); //	prime the default options!
+				$opt = new ThemeOptions(); //	prime the default options!
 			}
 			/* set any "standard" options that may not have been covered by the theme */
 			require_once(CORE_SERVERPATH . 'admin-functions.php');
