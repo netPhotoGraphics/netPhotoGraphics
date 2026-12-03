@@ -168,8 +168,19 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 :root[data-theme="dark"] .theme-toggle .theme-toggle__sun { display: inline-block; }
 :root[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 :root:not([data-theme]) .theme-toggle { display: none; }
-/* sub-menus produced by printPageMenu */
+
+/* sub-menus produced by printPageMenu stay hidden */
 .site-nav__list li ul { display: none; }
+
+/* sub-menu of the custom menu (menu_manager): a drop-down, no script needed */
+.site-nav__list > li { position: relative; }
+.site-nav__list > li > ul.site-nav__sub { position: absolute; top: 100%; left: 0; z-index: 50; width: max-content; padding: .35rem; background: var(--header-bg); border: 1px solid rgb(255 255 255 / .12); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.site-nav__list > li:hover > ul.site-nav__sub, .site-nav__list > li:focus-within > ul.site-nav__sub { display: block; }
+.site-nav__list > li > ul.site-nav__sub a { display: flex; width: 100%; white-space: nowrap; }
+
+/* the menu_manager prints the page that is open as plain text, without a link: give it the look of an active item */
+.site-nav__list li.active:not(:has(> a)) { display: inline-flex; align-items: center; padding: .55rem .75rem; border-radius: 6px; color: var(--header-text); font-size: .95rem; line-height: 1.2; background: rgb(255 255 255 / .14); }
+.site-nav__list > li:has(> ul.site-nav__sub) > a::after { content: ""; width: .4em; height: .4em; margin-left: .2rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.1em) rotate(45deg); }
 
 @media (max-width: 1200px) {
 	.site-logo { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: clamp(.92rem, 4.2vw, 1.05rem); }
@@ -185,6 +196,9 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 	.site-nav__list { flex-direction: column; align-items: stretch; padding: .5rem var(--gutter) 1rem; }
 	.site-nav__list a, .site-nav__button { padding: .85rem .5rem; width: 100%; }
 	.site-nav__label { display: inline; }
+	/* in the opened mobile menu the sub-menu is simply an indented list */
+	.site-nav__list li.active:not(:has(> a)) { display: flex; padding: .85rem .5rem; }
+	.site-nav__list > li > ul.site-nav__sub { display: block; position: static; min-width: 0; padding: 0 0 0 1rem; background: none; border: 0; box-shadow: none; }
 }
 
 /* the administrator's gear (fixed top right) must not overlap the menu */
@@ -229,6 +243,23 @@ body:has(#admin_tb) .site-header__inner { padding-right: 2.25rem; }
 .button.is-disabled { opacity: .45; pointer-events: none; }
 .button--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .button--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+
+/* buttons of the core (login, password, comment form ...): the main button is filled, the other one has a visible outline */
+button.npgButton, input[type="submit"].npgButton {
+	height: auto; min-height: 2.5rem; padding: .5rem 1.1rem !important;
+	border: 1px solid var(--border-strong) !important; border-radius: var(--radius-sm);
+	background: var(--surface); background-image: none; color: var(--text);
+	font: inherit; font-size: .95rem; line-height: 1.3; cursor: pointer;
+}
+button.npgButton:hover { background: var(--surface-2); border-width: 1px; border-color: var(--muted) !important; }
+button.npgButton[type="submit"], input[type="submit"].npgButton { background: var(--accent); border-color: var(--accent) !important; color: var(--on-accent); }
+button.npgButton[type="submit"]:hover, input[type="submit"].npgButton:hover { background: var(--accent-hover); border-color: var(--accent-hover) !important; color: var(--on-accent); }
+button.npgButton[type="submit"] .font_icon, button.npgButton[type="submit"] .buttonText { color: inherit !important; }
+
+/* login form: the "Show" (password) checkbox sits above the field instead of on the frame of the box */
+#loginform .show_checkbox { float: none; position: static; display: block; height: auto; margin: -.45rem 0 .25rem; line-height: 1.1; text-align: right; font-size: .9rem; font-weight: 500; }
+#loginform .show_checkbox input { margin: 0 .3rem 0 0; vertical-align: middle;}
+#loginform .logon_link a { cursor: pointer; }
 
 input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="url"],
 input[type="number"], input:not([type]), textarea, select {
