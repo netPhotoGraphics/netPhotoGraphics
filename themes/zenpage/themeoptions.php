@@ -11,7 +11,7 @@
 
 class ThemeOptions {
 
-	function __construct($setDefaultOptions) {
+	function __construct() {
 
 		$me = basename(__DIR__);
 		setThemeOptionDefault('zenpage_zp_index_news', false);

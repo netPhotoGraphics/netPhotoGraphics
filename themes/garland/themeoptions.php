@@ -4,7 +4,7 @@ require_once(__DIR__ . '/functions.php');
 
 class ThemeOptions {
 
-	function __construct($setDefaultOptions) {
+	function __construct() {
 
 		$me = basename(__DIR__);
 		setThemeOptionDefault('Allow_search', true);
