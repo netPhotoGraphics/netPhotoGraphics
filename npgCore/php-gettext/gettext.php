@@ -118,7 +118,6 @@ class gettext_reader {
 			$this->BYTEORDER = 0;
 		} else {
 			$this->error = 1; // not MO file
-			return false;
 		}
 
 		// FIXME: Do we care about revision? We should.
@@ -388,7 +387,6 @@ class gettext_reader {
 
 		// this should contains all strings separated by NULLs
 		$key = $single . chr(0) . $plural;
-
 
 		if ($this->enable_cache) {
 			if (!array_key_exists($key, $this->cache_translations)) {
