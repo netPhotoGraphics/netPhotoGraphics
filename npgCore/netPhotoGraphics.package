@@ -2175,8 +2175,8 @@ plugins/zenphotoCompatibilityPack.php
 %core%/js/jQueryui/instructions.txt
 %core%/js/jQueryui/jquery-ui-1.14.0.min.css
 %core%/js/jQueryui/jquery-ui-1.14.0.min.js
-%core%/js/jQueryui/jquery-ui.structure-1.14.0.min.css
-%core%/js/jQueryui/jquery-ui.theme-1.14.0.min.css
+%core%/js/jQueryui/jquery-ui-1.14.0.structure.min.css
+%core%/js/jQueryui/jquery-ui-1.14.0.theme.min.css
 %core%/js/jQueryui/i18n
 %core%/js/jQueryui/i18n/datepicker-af.js
 %core%/js/jQueryui/i18n/datepicker-ar-DZ.js
