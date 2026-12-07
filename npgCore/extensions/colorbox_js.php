@@ -122,10 +122,20 @@ class colorbox {
 	}
 
 	static function js() {
+		//	jQuery 4x compatibility
+		?>
+		<script>
+			if (typeof jQuery.isFunction !== 'function') {
+				jQuery.isFunction = function (obj) {
+					return typeof obj === 'function';
+				};
+			}
+		</script>
+		<?php
+
 		scriptLoader(CORE_SERVERPATH . PLUGIN_FOLDER . '/colorbox_js/jquery.colorbox-min.js');
 		scriptLoader(CORE_SERVERPATH . PLUGIN_FOLDER . '/colorbox_js/functions.js');
 	}
 
 }
-
 ?>

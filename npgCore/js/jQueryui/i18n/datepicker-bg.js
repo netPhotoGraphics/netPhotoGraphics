@@ -1,5 +1,5 @@
 /* Bulgarian initialisation for the jQuery UI date picker plugin. */
-/* Written by Stoyan Kyosev (https://github.com/skyosev). */
+/* Written by Stoyan Kyosev. */
 ( function( factory ) {
 	"use strict";
 

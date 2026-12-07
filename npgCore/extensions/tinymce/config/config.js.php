@@ -101,10 +101,10 @@ if ($pasteObjEnabled) {
 }
 ?>
 	tinymce.init({<?php echo '/* ' . stripSuffix(basename($_editorconfig)) . " */\n"; ?>
-	license_key: "gpl",
+	selector: "<?php echo $MCEselector; ?>",
+					license_key: 'gpl',
 					promotion: false,
 					entity_encoding : "<?php echo getOption('tiny_mce_entity_encoding'); ?>",
-					selector: "<?php echo $MCEselector; ?>",
 					language: "<?php echo $MCElocale; ?>",
 					relative_urls: false,
 					flash_video_player_url: false,

@@ -2378,8 +2378,8 @@ define('JQUERY_UI_VERSION', '1.14.0');
 
 function load_jQuery_CSS() {
 	scriptLoader(CORE_SERVERPATH . 'js/jQueryui/jquery-ui-' . JQUERY_UI_VERSION . '.min.css');
-	scriptLoader(CORE_SERVERPATH . 'js/jQueryui/jquery-ui.structure-' . JQUERY_UI_VERSION . '.min.css');
-	scriptLoader(CORE_SERVERPATH . 'js/jQueryui/jquery-ui.theme-' . JQUERY_UI_VERSION . '.min.css');
+	scriptLoader(CORE_SERVERPATH . 'js/jQueryui/jquery-ui-' . JQUERY_UI_VERSION . '.structure.min.css');
+	scriptLoader(CORE_SERVERPATH . 'js/jQueryui/jquery-ui-' . JQUERY_UI_VERSION . '.theme.min.css');
 }
 
 function load_jQuery_scripts($where, $ui = true) {
