@@ -17,7 +17,7 @@
  * <sup>†</sup>You will probably want to edit your theme <var>summary.php</var> script and/or your theme's <var>css</var> to
  * 		get the content, look, and feel you want for your theme. For distributed themes' summary scripts include the
  * 		<code>daily-summary_content.php</code> script.  You can customize them by placing your modified copy in the
- * 		<var>%USER_PLUGIN_FOLDER%/daily-cummary</var> folder.
+ * 		<var>%USER_PLUGIN_FOLDER%/daily-summary</var> folder.
  *
  *
  * <sup>‡</sup>Use <var>%FULLWEBPATH%/p=daily-summary</var> if mod_rewrite is not activated.
