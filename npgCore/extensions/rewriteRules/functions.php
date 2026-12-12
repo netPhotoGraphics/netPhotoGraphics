@@ -63,7 +63,7 @@ function rulesList() {
 						try {
 							eval('$definitions[$matches[1]] = ' . $matches[2] . ';');
 						} catch (Throwable $t) {
-							debugLog(sprintf(gettext('rulesList:Error evaluating define: %1$s = %2$s;'), $matches[1], $matches[2]));
+							debugLog(sprintf(gettext('rulesList: Error evaluating define: %1$s = %2$s;'), $matches[1], $matches[2]));
 							$definitions[$matches[1]] = $matches[2];
 						}
 						$list[] = array('Define', $matches[1], $definitions[$matches[1]]);

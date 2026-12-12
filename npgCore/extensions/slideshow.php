@@ -120,7 +120,7 @@ class slideshow {
 								'desc' => gettext("Milliseconds between slide transitions (0 to disable auto advance.)")),
 						gettext('Controls') => array('key' => 'slideshow_controls', 'type' => OPTION_TYPE_SELECTOR,
 								'order' => 3.5,
-								'selections' => array(gettext('dark') => '', 'light' => '-lite'),
+								'selections' => array(gettext('dark') => '', gettext('light') => '-lite'),
 								'desc' => gettext("Slideshow control button color.")),
 						gettext('Description') => array('key' => 'slideshow_showdesc', 'type' => OPTION_TYPE_CHECKBOX,
 								'order' => 4,

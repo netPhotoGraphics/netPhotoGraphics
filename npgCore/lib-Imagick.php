@@ -332,7 +332,7 @@ if ($_imagick_present && (getOption('use_imagick') || !extension_loaded('gd'))) 
 	 * @param int $h height
 	 * @return bool
 	 */
-	function gl_copyCanvas($imgCanvas, $img, $dest_x, $dest_y, $src_x, $src_y, $w, $h) {
+	function gl_copyCanvas(&$imgCanvas, $img, $dest_x, $dest_y, $src_x, $src_y, $w, $h) {
 		$img->cropImage($w, $h, $src_x, $src_y);
 
 		$result = true;
@@ -340,7 +340,7 @@ if ($_imagick_present && (getOption('use_imagick') || !extension_loaded('gd'))) 
 		$imgCanvas = $imgCanvas->coalesceImages();
 
 		foreach ($imgCanvas as $frame) {
-			$result &= $frame->compositeImage($img, Imagick::COMPOSITE_OVER, $dest_x, $dest_y);
+			$result = $frame->compositeImage($img, Imagick::COMPOSITE_OVER, $dest_x, $dest_y) && $result;
 		}
 
 		return $result;

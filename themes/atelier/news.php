@@ -107,7 +107,7 @@
                             continue;
                         }
                     }
-                    atelier_printStoryCard($_CMS_current_article, ($_atelier_i === 0 && $_current_page == 1) ? 'large' : 'small');
+                    atelier_printStoryCard($_CMS_current_article, ($_atelier_i === 0 && $_current_page == 1) ? 'large' : 'small', atelier_option('atelier_story_more', false));
                     $_atelier_i++;
                 }
                 ?>

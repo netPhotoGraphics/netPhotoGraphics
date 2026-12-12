@@ -2374,7 +2374,7 @@ function scriptLoader($script, $scriptTag = 'inline') {
 
 define('JQUERY_VERSION', '3.7.1');
 define('JQUERY_MIGRATE_VERSION', '3.5.0');
-define('JQUERY_UI_VERSION', '1.14.0');
+define('JQUERY_UI_VERSION', '1.14.2');
 
 function load_jQuery_CSS() {
 	scriptLoader(CORE_SERVERPATH . 'js/jQueryui/jquery-ui-' . JQUERY_UI_VERSION . '.min.css');
@@ -3128,13 +3128,13 @@ class npgFunctions {
 			if (empty($result)) {
 				$result = $failMessage;
 			}
-			$result .= gettext('Mail messagaes must have a subject. ');
+			$result .= gettext('Mail messages must have a subject. ');
 		}
 		if (empty($message)) {
 			if (empty($result)) {
 				$result = $failMessage;
 			}
-			$result .= gettext('Mail messagaes must have a body. ');
+			$result .= gettext('Mail messages must have a body. ');
 		}
 		if ($replyTo) {
 			if (!npgFunctions::isValidEmail($m = reset($replyTo))) {

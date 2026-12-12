@@ -1142,10 +1142,11 @@ function getMenuItemChildren($menuset = 'default', $all = false) {
  * @param string $css_class_active CSS class of the sub level list(s)
  * @param int $showsubs Set to depth of sublevels that should be shown always. 0 by default. To show all, set to a true! Only valid if option=="list".
  * @param bool $counter TRUE (FALSE default) if you want the count of articles for news categories or images/subalbums for albums.
+ * @param bool $startlist set to true (default) to output the UL tag; false prints only the items (it is also false automatically if you use 'omit-top' or 'list-sub')
  *
  * @return string
  */
-function printCustomMenu($menuset = 'default', $option = 'list', $css_id = '', $css_class_topactive = '', $css_class = '', $css_class_active = '', $showsubs = 0, $counter = false) {
+function printCustomMenu($menuset = 'default', $option = 'list', $css_id = '', $css_class_topactive = '', $css_class = '', $css_class_active = '', $showsubs = 0, $counter = false, $startlist = true) {
 	if ($css_id != "") {
 		$css_id = " id='" . $css_id . "'";
 	}
@@ -1158,7 +1159,8 @@ function printCustomMenu($menuset = 'default', $option = 'list', $css_id = '', $
 		return; // nothing to do
 	}
 	$currentitem_parentid = isset($items[$sortorder]['parentid']) ? $items[$sortorder]['parentid'] : NULL;
-	if ($startlist = !($option == 'omit-top' || $option == 'list-sub')) {
+	$startlist = $startlist && !($option == 'omit-top' || $option == 'list-sub');
+	if ($startlist) {
 		echo "<ul$css_id>";
 	}
 

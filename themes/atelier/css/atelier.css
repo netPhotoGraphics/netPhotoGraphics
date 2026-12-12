@@ -1,5 +1,5 @@
 /*
- * Atelier - components: page headers, home, blog, portfolio, photo page, login
+ * Atelier - components: page headers, home, blog, portfolio, image page, login
  * Author: Martin Kroul
  * Developed in collaboration with Claude (AI assistant by Anthropic).
  * Released under the GNU General Public License, version 2 or later, like netPhotoGraphics.
@@ -37,7 +37,7 @@ a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--acce
 .tag-list a:hover, .news-cat-list a:hover, .pages-list a:hover, .date-list .month a:hover { border-color: var(--accent); color: var(--accent); }
 .pages-list .active > a, .pages-list a.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-/* ---------- section heads (home, similar photos) ---------- */
+/* ---------- section heads (home, similar images) ---------- */
 .home-section { margin-top: clamp(3rem, 7vw, 5.5rem); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .section-head__title { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); }
@@ -130,7 +130,7 @@ a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--acce
 @media (max-width: 900px) { .masonry { column-count: 2; } }
 @media (max-width: 440px) { .masonry { column-count: 1; } }
 
-/* ---------- photo page ---------- */
+/* ---------- image page ---------- */
 .photo-layout { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
 @media (min-width: 1000px) { .photo-layout { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .photo-layout__side { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; padding-right: .25rem; } }
 .photo-stage { display: flex; justify-content: center; }
@@ -152,7 +152,7 @@ a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--acce
 .photo-map { height: 220px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); z-index: 0; }
 .side-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
 
-/* similar photos */
+/* similar images */
 .similar__grid { display: grid; gap: .6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .similar__item { display: block; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-sm); background: var(--surface-2); }
 .similar__item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
@@ -176,12 +176,12 @@ a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--acce
 .prose-article ol { list-style: decimal; }
 .prose-article li { margin: .2rem 0; }
 .prose-article iframe, .prose-article video { max-width: 100%; border-radius: var(--radius); }
-/* a photo on its own line = full-width figure */
+/* an image on its own line = full-width figure */
 .prose-article :is(p, h2, h3, h4, div):is(:has(> img:only-child), :has(> :is(a, strong, em, b, i, span):only-child > img:only-child), :has(> :is(a, strong, em, b, i, span):only-child > :is(a, strong, em, b, i, span):only-child > img:only-child)), .prose-article figure { width: min(var(--wide), 100vw - 2 * var(--gutter)); max-width: none; margin: 2.25rem 0; position: relative; left: 50%; transform: translateX(-50%); }
 .prose-article :is(p, h2, h3, h4, div):is(:has(> img:only-child), :has(> :is(a, strong, em, b, i, span):only-child > img:only-child), :has(> :is(a, strong, em, b, i, span):only-child > :is(a, strong, em, b, i, span):only-child > img:only-child)) img, .prose-article figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
 .prose-article figure { margin-inline: 0; }
 .prose-article figcaption { margin-top: .5rem; font-size: .88rem; color: var(--muted); text-align: center; }
-/* several photos in a row = inline gallery */
+/* several images in a row = inline gallery */
 .prose-article p:has(> img + img), .prose-article p:has(> a + a > img), .prose-article p:has(> img + br + img) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: .6rem; width: min(var(--wide), 100vw - 2 * var(--gutter)); position: relative; left: 50%; transform: translateX(-50%); margin: 2.25rem 0; }
 .prose-article p:has(> img + img) br, .prose-article p:has(> a + a > img) br { display: none; }
 .prose-article p:has(> img + img) img, .prose-article p:has(> a + a > img) img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); }
@@ -233,7 +233,7 @@ a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--acce
 /* the core form: password only, no extras */
 #loginform { width: auto !important; max-width: 420px; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 #loginform-content { padding: 0 !important; }
-#loginform .logon_welcome, #loginform .logon_link, #loginform .logon_form_text, #loginform .icon_center, #loginform legend { display: none !important; }
+#loginform .logon_welcome, #loginform .icon_center, #loginform fieldset#logon_box > legend { display: none !important; }
 #loginform fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 #loginform input[type="password"], #loginform input[type="text"] { width: 100%; padding: .85rem 1rem; font-size: 1.05rem; }
 #loginform input[type="submit"], #loginform button[type="submit"] { width: 100%; padding: .85rem 1.2rem; font-size: 1rem; }
@@ -350,7 +350,7 @@ details.panel[open] > summary::after { content: "–"; }
 #searchextrashow label { display: inline-flex; align-items: center; gap: .4rem; font-weight: 400; font-style: normal; cursor: pointer; }
 #searchextrashow input[type="checkbox"], #searchextrashow input[type="radio"] { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
 
-/* ---------- photo map page ---------- */
+/* ---------- image map page ---------- */
 .geomap-wrap { position: relative; }
 .geomap { height: clamp(420px, calc(100vh - 17rem), 900px); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); z-index: 0; }
 .geomap-status { margin-top: .5rem; font-size: .9rem; color: var(--muted); min-height: 1.4em; }
@@ -399,6 +399,13 @@ details.panel[open] > summary::after { content: "–"; }
 #loginform .button_center .npgButton.submitbutton { float: none !important; display: flex !important; align-items: center; justify-content: center; width: 100% !important; height: auto !important; margin: 0 !important; padding: .9rem 1.2rem !important; border: 1px solid var(--accent) !important; border-radius: var(--radius-sm); background: var(--accent); background-image: none; color: var(--on-accent); font: 600 1rem/1.2 var(--font-sans); }
 #loginform .button_center .npgButton.submitbutton:hover { background: var(--accent-hover); border-color: var(--accent-hover) !important; }
 #loginform .button_center .buttonText { padding: 0 !important; }
+
+/* password reset steps of the core form: labels, hints and the reset link stay visible */
+#loginform fieldset > legend { display: block; width: 100%; padding: 0 0 .35rem; font: 600 .9rem/1.3 var(--font-sans); color: var(--muted); }
+#loginform .logon_form_text { margin: 0 0 1rem; font-size: .92rem; color: var(--muted); }
+#loginform .logon_link { margin: 1.25rem 0 0; font-size: .92rem; }
+#loginform .logon_link a { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+#loginform .npgButton:not(.submitbutton) { margin: .6rem .5rem 0 0; }
 
 /* protected album: blurred cover hint with a lock badge */
 .tile__media { position: relative; }

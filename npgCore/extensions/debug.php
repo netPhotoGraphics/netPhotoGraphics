@@ -79,6 +79,10 @@ class debug {
 
 	function __construct() {
 		if (OFFSET_PATH == 2) {
+			purgeOption('jQuery_v1');
+			setOptionDefault('jQuery_Migrate_theme', 0);
+			setOptionDefault('jQuery_Migrate_admin', 0);
+
 			if (TEST_RELEASE) {
 				//	then the options must match the version tags
 				$options = explode('-', NETPHOTOGRAPHICS_VERSION . '-');
@@ -124,37 +128,11 @@ class debug {
 			}
 
 			$version = debug::version(true);
-			setOptionDefault('jQuery_Migrate_theme', 0);
-			setOptionDefault('jQuery_Migrate_admin', 0);
-			setOptionDefault('jQuery_v1', 0);
 			setOptionDefault('markRelease_state', $version);
 		}
 	}
 
 	function getOptionsSupported() {
-		$options = array(
-				1 => array('key' => '', 'type' => OPTION_TYPE_NOTE, 'desc' => '<p class="warningbox">' . gettext('Note: These options are enabled only when the release is marked in <em>debug</em> mode.') . '</p>'),
-				gettext('jQuery migration (admin)') => array('key' => 'jQuery_Migrate_admin', 'type' => OPTION_TYPE_RADIO,
-						'buttons' => array(// The definition of the radio buttons to choose from and their values.
-								gettext('Disabled') => 0,
-								gettext('Production') => 1,
-								gettext('Debug') => 2
-						),
-						'order' => 2,
-						'deprecated' => true,
-						'desc' => gettext('Adds the <a href="https://jquery.com/upgrade-guide/3.0/">jQuery 3.3 migration</a> tool to the administrative pages.')),
-				gettext('jQuery migration (theme)') => array('key' => 'jQuery_Migrate_theme', 'type' => OPTION_TYPE_RADIO,
-						'buttons' => array(// The definition of the radio buttons to choose from and their values.
-								gettext('Disabled') => 0,
-								gettext('Production') => 1,
-								gettext('Debug') => 2,
-								gettext('No migration') => 3
-						),
-						'order' => 3,
-						'deprecated' => true,
-						'desc' => gettext('Adds the <a href="https://jquery.com/upgrade-guide/">jQuery migration</a> tool to theme pages. (If <em>No migration</em> is selected jQuery v1.12 and jQuery migration v1.4.1 will be loaded instead of jQuery v3.'))
-		);
-
 		$list = array(
 				gettext('Display PHP errors') => 'DISPLAY‑ERRORS',
 				gettext('<em>testing mode</em>') => 'TESTING',
@@ -170,12 +148,32 @@ class debug {
 				gettext('Log Feed issues') => 'FEED',
 				gettext('Log Managed Objects changes') => 'OBJECTS'
 		);
-		$options[''] = array('key' => 'debug_marks', 'type' => OPTION_TYPE_CHECKBOX_ARRAYLIST,
-				'checkboxes' => $list,
-				'order' => 1,
-				'desc' => gettext('<em>Testing mode</em> adds unique ids to the urls of javaScript and CSS files to bypass the cache expires settings.') . '<br/>' .
-				gettext('If <em>disable auto protect scripts</em> is checked <em>Setup</em> will not protect its scrpts after an install.') . '<br/>' .
-				gettext('<em>show plugin load times</em> lists load times for individual plugins in the <code>Script processing</code> HTML comments at the end of the page.')
+		$options = array(
+				gettext('jQuery migration (admin)') => array('key' => 'jQuery_Migrate_admin', 'type' => OPTION_TYPE_RADIO,
+						'buttons' => array(// The definition of the radio buttons to choose from and their values.
+								gettext('Disabled') => 0,
+								gettext('Production') => 1,
+								gettext('Debug') => 2
+						),
+						'deprecated' => true,
+						'desc' => sprintf(gettext('Adds the <a href="https://jquery.com/upgrade-guide/3.5/">jQuery v%1$s migration</a> tool to the administrative pages.'), JQUERY_MIGRATE_VERSION)),
+				gettext('jQuery migration (theme)') => array('key' => 'jQuery_Migrate_theme', 'type' => OPTION_TYPE_RADIO,
+						'buttons' => array(// The definition of the radio buttons to choose from and their values.
+								gettext('Disabled') => 0,
+								gettext('Production') => 1,
+								gettext('Debug') => 2,
+								gettext('No migration') => 3
+						),
+						'deprecated' => true,
+						'desc' => sprintf(gettext('Adds the <a href="https://jquery.com/upgrade-guide/">jQuery v%1$s migration</a> tool to theme pages. (If <em>No migration</em> is selected jQuery v1.12.4 and jQuery migration v1.4.1 will be loaded instead of jQuery v%2$s.)'), JQUERY_MIGRATE_VERSION, JQUERY_VERSION)),
+				'note' => array('key' => '', 'type' => OPTION_TYPE_NOTE,
+						'desc' => '<p class="warningbox">' . gettext('Note: The following options are enabled only when the release is marked in <em>debug</em> mode.') . '</p>'),
+				'' => array('key' => 'debug_marks', 'type' => OPTION_TYPE_CHECKBOX_ARRAYLIST,
+						'checkboxes' => $list,
+						'desc' => gettext('<em>Testing mode</em> adds unique ids to the URLs of JavaScript and CSS files to bypass the cache expires settings.') . '<br/>' .
+						gettext('If <em>disable auto protect scripts</em> is checked <em>Setup</em> will not protect its scripts after an install.') . '<br/>' .
+						gettext('<em>show plugin load times</em> lists load times for individual plugins in the <code>Script processing</code> HTML comments at the end of the page.')
+				)
 		);
 
 		if (!npgFunctions::hasPrimaryScripts()) {

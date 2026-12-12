@@ -1,11 +1,11 @@
 <?php
 /*
- * Login / password screen in two halves: photo on the left, form on the right.
+ * Login / password screen in two halves: image on the left, form on the right.
  * $_atelier_login_variant: 'login' (client area / user login) or 'album' (password protected album or page)
  */
 $variant = isset($_atelier_login_variant) ? $_atelier_login_variant : 'login';
 $blur = '';
-// a protected Zenpage page / article / category (no album): no photo of the gallery, just the title and a lock
+// a protected Zenpage page / article / category (no album): no image of the gallery, just the title and a lock
 $zpObject = false;
 if ($variant === 'album') { // Zenpage objects exist only on a Zenpage request, never on an album one
     foreach (array('_CMS_current_page', '_CMS_current_article', '_CMS_current_category') as $zpVar) {
@@ -19,6 +19,7 @@ if ($variant === 'album' && !$zpObject && isset($_current_album) && is_object($_
     $blur = atelier_blurData($_current_album); // the cover of this album, blurred
 }
 $photo = ($blur === '' && !$zpObject) ? atelier_heroImage() : false;
+$plain = ($blur === '' && !$photo); // no images to show (e.g. the gallery is locked for visitors): dark panel with a symbol
 $hint = isset($hint) ? $hint : '';
 if ($variant === 'album') {
     $heading = gettext('Album is password protected');
@@ -47,6 +48,11 @@ if ($variant === 'album') {
     if ($text === '') {
         $text = gettext('Enter your user name and password.');
     }
+    // a step of the password reset (link of the core form): its own heading, the form itself explains the step
+    if (isset($_REQUEST['logon_step']) && in_array($_REQUEST['logon_step'], array('challenge', 'captcha'), true)) {
+        $heading = gettext('Request password reset');
+        $text = '';
+    }
 }
 $linkText = trim((string) getOption('atelier_login_link_text'));
 if ($linkText === '') {
@@ -58,8 +64,8 @@ if ($linkUrl === '' && extensionEnabled('contact_form')) {
 }
 ?>
 <div class="login-split login-split--<?php echo $variant; ?>"<?php echo $variant === 'album' ? ' data-button="' . html_encode($button) . '"' : ''; ?>>
-    <div class="login-split__photo<?php echo $zpObject ? ' login-split__photo--plain' : ''; ?>" aria-hidden="true">
-        <?php if ($zpObject) { echo atelier_icon('lock', 72); } ?>
+    <div class="login-split__photo<?php echo $plain ? ' login-split__photo--plain' : ''; ?>" aria-hidden="true">
+        <?php if ($plain) { echo atelier_icon(($variant === 'album') ? 'lock' : 'user', 72); } ?>
         <?php if ($blur !== '') { ?>
             <img class="is-blurred" style="--blur:<?php echo atelier_blurLevel()[1] * 2; ?>px" src="<?php echo html_encode($blur); ?>" alt="">
         <?php } elseif ($photo) { ?>

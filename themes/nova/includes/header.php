@@ -166,11 +166,9 @@ switch ($_gallery_page) {
 					<ul class="site-nav__list">
 						<?php if (extensionEnabled('menu_manager') && getThemeOption('zpB_custom_menu')) { ?>
 							<?php
-							// printCustomMenu() prints its own <ul>; the theme's list is already open, so only its items are used.
-							// All levels are printed: the sub-levels are shown as a drop-down (see base.css).
-							ob_start();
-							printCustomMenu('nova', 'list', '', 'active', 'site-nav__sub', 'active', true);
-							echo preg_replace(array('~^\s*<ul[^>]*>~', '~</ul>\s*$~'), '', ob_get_clean(), 1);
+							// the theme's list is already open: only the items are printed, without the <ul> of the menu
+							// all levels are printed: the sub-levels are shown as a drop-down (see base.css)
+							printCustomMenu('nova', 'list', '', 'active', 'site-nav__sub', 'active', true, false, false);
 							?>
 						<?php } else { ?>
 							<?php if (getOption('zpB_homepage')) { ?>

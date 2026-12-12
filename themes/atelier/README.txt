@@ -1,4 +1,4 @@
-Atelier 1.0 - blog and portfolio theme for netPhotoGraphics
+Atelier - blog and portfolio theme for netPhotoGraphics
 ===========================================================
 Author: Martin Kroul. Developed in collaboration with Claude (AI assistant by Anthropic).
 Built on the tested structure of the Nova theme and on the ideas of Zenpage. GPL v2 or later.
@@ -16,14 +16,14 @@ WHAT IT DOES
    full-width figure, several images in one paragraph become an inline gallery; previous/next, comments.
  - Pages: tables and lists are styled (price list = an ordinary page with a table).
  - References: one news category (set its titlelink in the options). One article = one reference:
-   title = name(s), first image = small photo, text = quote. Shown as cards, no stars.
+   title = name(s), first image = small image, text = quote. Shown as cards, no stars.
  - Albums: masonry (aspect ratios kept), filter chips by tags of the images on the page, pagination, lightbox.
- - Photo page: big photo left; title, description, shooting data, rating, tags, map, favorites on the right;
-   similar photos (shared tags, otherwise the same album); comments.
- - Photo map page (/page/photomap): all geotagged photos, loaded by viewport (port of the Nova map).
- - Login / password-protected album: two halves (photo + form), password only (user name optional).
+ - Image page: big image left; title, description, shooting data, rating, tags, map, favorites on the right;
+   similar images (shared tags, otherwise the same album); comments.
+ - Image map page (/page/photomap): all geotagged images, loaded by viewport (port of the Nova map).
+ - Login / password-protected album: two halves (image + form), password only (user name optional).
    Texts and the help link are editable in the options. Registration link is hidden by default.
- - Open Graph / Twitter meta for articles, pages, albums and photos.
+ - Open Graph / Twitter meta for articles, pages, albums and images.
  - Six colour schemes (Terracotta, Forest, Ocean, Plum, Sand, Graphite), each with a light and a dark variant,
    plus "Custom accent colour". Visitors only switch light/dark (optional), they never choose colours.
 
@@ -36,4 +36,4 @@ COLOURS AND CONTRAST
 NOTES
  - Client galleries = ordinary netPhotoGraphics password protected albums (+ watermarks), nothing special.
  - Thumbnails on album pages are not cropped (masonry); thumbnail size is set by the theme (640 px).
- - Home photo pools are cached (random 6 h, latest 1 h) and the tag cloud/statistics 6 h.
+ - Home image pools are cached (random 6 h, latest 1 h) and the tag cloud/statistics 6 h.

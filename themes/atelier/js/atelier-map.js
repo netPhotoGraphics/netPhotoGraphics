@@ -1,4 +1,4 @@
-/* Atelier – photo map. Loads only what is visible; the server groups photos into grid clusters. */
+/* Atelier – image map. Loads only what is visible; the server groups images into grid clusters. */
 (function () {
     'use strict';
     var el = document.getElementById('atelier-geomap');

@@ -200,7 +200,7 @@ if (!function_exists('gl_graphicsLibInfo')) {
 		 * @param int $w width
 		 * @param int $h height
 		 */
-		function gl_copyCanvas($imgCanvas, $img, $dest_x, $dest_y, $src_x, $src_y, $w, $h) {
+		function gl_copyCanvas(&$imgCanvas, $img, $dest_x, $dest_y, $src_x, $src_y, $w, $h) {
 			return imageCopy($imgCanvas, $img, $dest_x, $dest_y, $src_x, $src_y, $w, $h);
 		}
 

@@ -311,7 +311,7 @@ msgstr "Vše"
 
 #: npgCore/admin-functions.php:1955
 msgid "add tag"
-msgstr "Přidat tag"
+msgstr "Přidat štítek"
 
 #: npgCore/admin-functions.php:2079 npgCore/admin-functions.php:2083
 msgid "Select what shows on page"
@@ -1446,7 +1446,7 @@ msgstr "Můžete zkopírovat adresu do schránky a pak ji vložit jinde."
 
 #: npgCore/admin-functions.php:6567
 msgid "tags"
-msgstr "Tagy"
+msgstr "Štítky"
 
 #: npgCore/admin-functions.php:6573
 msgid "Backup"
@@ -1913,7 +1913,7 @@ msgstr "<em>slovu</em>"
 
 #: npgCore/admin-tabs/dynamic-album.php:269 npgCore/admin_options/search.php:288
 msgid "tag matching"
-msgstr "Tag odpovídá"
+msgstr "Štítek odpovídá"
 
 #: npgCore/admin-tabs/dynamic-album.php:270 npgCore/admin_options/search.php:289
 msgid "<em>partial</em>"
@@ -1925,7 +1925,7 @@ msgstr "<em>přesně</em>"
 
 #: npgCore/admin-tabs/dynamic-album.php:273 npgCore/admin_options/search.php:293
 msgid "language specific tags"
-msgstr "Tagy - specifický jazyk"
+msgstr "Štítky - specifický jazyk"
 
 #: npgCore/admin-tabs/dynamic-album.php:275 npgCore/admin_options/search.php:295
 msgid "off"
@@ -1973,7 +1973,7 @@ msgstr ""
 
 #: npgCore/admin-tabs/dynamic-album.php:329
 msgid "Album <em>Tag</em>"
-msgstr "Album <em>Tag</em>"
+msgstr "Album <em>Štítek</em>"
 
 #: npgCore/admin-tabs/dynamic-album.php:335
 msgid ""
@@ -2292,11 +2292,11 @@ msgstr "Nastavení » %1$s"
 
 #: npgCore/admin-tabs/options.php:120
 msgid "Forbidden tag."
-msgstr "Zakázaný tag."
+msgstr "Zakázaná značka."
 
 #: npgCore/admin-tabs/options.php:122
 msgid "Your Allowed tags change did not parse successfully."
-msgstr "Vaše změněné Povolené HTML tagy nemají správnou syntaxi."
+msgstr "Vaše změněné Povolené HTML značky nemají správnou syntaxi."
 
 #: npgCore/admin-tabs/options.php:129 npgCore/admin-tabs/plugins.php:203
 #: npgCore/admin-tabs/users.php:376
@@ -2525,19 +2525,19 @@ msgstr ""
 
 #: npgCore/admin-tabs/tags.php:44
 msgid "New tags added"
-msgstr "Nové tagy přidány"
+msgstr "Nové štítky přidány"
 
 #: npgCore/admin-tabs/tags.php:99
 msgid "Checked tags deleted"
-msgstr "Označené tagy smazány"
+msgstr "Označené štítky smazány"
 
 #: npgCore/admin-tabs/tags.php:118
 msgid "Checked tags marked private"
-msgstr "Označené tagy nastaveny jako soukromé"
+msgstr "Označené štítky nastaveny jako soukromé"
 
 #: npgCore/admin-tabs/tags.php:120
 msgid "Checked tags marked public"
-msgstr "Označené tagy nastaveny jako veřejné"
+msgstr "Označené štítky nastaveny jako veřejné"
 
 #: npgCore/admin-tabs/tags.php:150
 #, php-format
@@ -2546,7 +2546,7 @@ msgstr ""
 
 #: npgCore/admin-tabs/tags.php:158
 msgid "Checked tags language assigned"
-msgstr "K označeným tagům byl přiřazen jazyk"
+msgstr "K označeným štítkům byl přiřazen jazyk"
 
 #: npgCore/admin-tabs/tags.php:179
 #, php-format
@@ -2555,11 +2555,11 @@ msgstr ""
 
 #: npgCore/admin-tabs/tags.php:185
 msgid "Tags renamed"
-msgstr "Tagy přejmenovány"
+msgstr "Štítky přejmenovány"
 
 #: npgCore/admin-tabs/tags.php:232
 msgid "Tag Management"
-msgstr "Správa tagů"
+msgstr "Správa štítků"
 
 #: npgCore/admin-tabs/tags.php:233
 msgid "Order by"
@@ -2590,8 +2590,8 @@ msgid ""
 "Indented tags are language translations of the superior (master) tag. If you "
 "delete a master tag, the language translations will also be deleted."
 msgstr ""
-"Oddělené tagy jsou jazykové překlady nadřazeného (hlavního) tagu. Pokud "
-"odstraníte hlavní tag, odstraní se také jazykové překlady."
+"Oddělené štítky jsou jazykové překlady nadřazeného (hlavního) štítku. Pokud "
+"odstraníte hlavní štítek, odstraní se také jazykové překlady."
 
 #: npgCore/admin-tabs/tags.php:255
 #: npgCore/extensions/optionalObjectFields.php:77
@@ -2607,19 +2607,19 @@ msgstr ""
 #: themes/bootstrap/themeoptions.php:156 themes/paradigm/album.php:35
 #: themes/paradigm/image.php:86
 msgid "Tags"
-msgstr "Tagy"
+msgstr "Štítky"
 
 #: npgCore/admin-tabs/tags.php:272
 msgid "Delete checked tags"
-msgstr "Smazat vybrané tagy"
+msgstr "Smazat vybrané štítky"
 
 #: npgCore/admin-tabs/tags.php:275
 msgid "Mark checked tags private"
-msgstr "Nastavit označené tagy jako soukromé"
+msgstr "Nastavit označené štítky jako soukromé"
 
 #: npgCore/admin-tabs/tags.php:278
 msgid "Mark checked tags public"
-msgstr "Nastavit označené tagy jako veřejné"
+msgstr "Nastavit označené štítky jako veřejné"
 
 #: npgCore/admin-tabs/tags.php:283
 msgid "Assign to"
@@ -2627,7 +2627,7 @@ msgstr "Přiřadit k"
 
 #: npgCore/admin-tabs/tags.php:283
 msgid "Assign tags to selected language"
-msgstr "Přiřadit tagy k vybranému jazyku"
+msgstr "Přiřadit štítky k vybranému jazyku"
 
 #: npgCore/admin-tabs/tags.php:287 npgCore/admin-tabs/tags.php:397
 msgid "Universal"
@@ -2638,28 +2638,28 @@ msgid ""
 "Place a checkmark in the box for each tag you wish to act upon then press the "
 "appropriate button. The brackets contain the number of times the tag appears."
 msgstr ""
-"Zaškrtněte políčko před každým tagem, se kterých chcete pracovat, a poté "
-"stiskněte příslušné tlačítko. Závorky obsahují počet zobrazení značky."
+"Zaškrtněte políčko před každým štítkem, se kterým chcete pracovat, a poté "
+"stiskněte příslušné tlačítko. Závorky obsahují počet zobrazení štítku."
 
 #: npgCore/admin-tabs/tags.php:310
 msgid "Tags that are <span class=\"privatetag\">highlighted</span> are private."
-msgstr "<span class=\"privatetag\">Zvýrazněné</span> tagy jsou soukromé."
+msgstr "<span class=\"privatetag\">Zvýrazněné</span> štítky jsou soukromé."
 
 #: npgCore/admin-tabs/tags.php:316 npgCore/admin-tabs/tags.php:363
 msgid "Rename tags"
-msgstr "Přejmenovat tagy"
+msgstr "Přejmenovat štítky"
 
 #: npgCore/admin-tabs/tags.php:369
 msgid ""
 "To change the value of a tag enter a new value in the text box below the tag. "
 "Then press the <em>Rename tags</em> button"
 msgstr ""
-"Pro změnu vložte nový název tagu do pole pod původní tag. Poté klikněte na "
-"<em>Přejmenovat tagy</em>."
+"Pro změnu vložte nový název štítku do pole pod původní štítek. Poté klikněte"
+" na <em>Přejmenovat štítky</em>."
 
 #: npgCore/admin-tabs/tags.php:374
 msgid "New tags"
-msgstr "Nové tagy"
+msgstr "Nové štítky"
 
 #: npgCore/admin-tabs/tags.php:392
 #: npgCore/extensions/optionalObjectFields.php:83
@@ -2667,20 +2667,20 @@ msgstr "Nové tagy"
 #: npgCore/extensions/optionalObjectFields.php:234
 #: npgCore/extensions/optionalObjectFields.php:266
 msgid "Add tags"
-msgstr "Přidat tagy"
+msgstr "Přidat štítky"
 
 #: npgCore/admin-tabs/tags.php:420
 msgid ""
 "Add tags to the list by entering their names in the input fields of the "
 "<em>New tags</em> list. Then press the <em>Add tags</em> button."
 msgstr ""
-"Nové tagy přidáte vepsáním jejich názvů do volných polí ve sloupci <em>Nové "
-"tagy</em>. Poté klikněte na <em>Přidat tagy</em>."
+"Nové štítky přidáte vepsáním jejich názvů do volných polí ve sloupci "
+"<em>Nové štítky</em>. Poté klikněte na <em>Přidat štítky</em>."
 
 #: npgCore/admin-tabs/tags.php:422
 msgid "You can assign a language to the tags with the language selector."
 msgstr ""
-"Jazyk k tagu můžete přiřadit výběrem daného jazyka z nabízených možností."
+"Jazyk ke štítku můžete přiřadit výběrem daného jazyka z nabízených možností."
 
 #: npgCore/admin-tabs/themes.php:61
 #, php-format
@@ -4159,7 +4159,7 @@ msgstr "Kódování znaků souborového systému."
 
 #: npgCore/admin_options/general.php:573
 msgid "Allowed tags"
-msgstr "Povolené HTML tagy"
+msgstr "Povolené HTML značky"
 
 #: npgCore/admin_options/general.php:583 npgCore/admin_options/theme.php:237
 #: npgCore/admin_options/theme.php:547
@@ -4169,15 +4169,15 @@ msgstr "Nastavit na výchozí"
 #: npgCore/admin_options/general.php:614
 msgid "Tags and attributes allowed in comments, descriptions, and other fields."
 msgstr ""
-"HTML tagy a vlastnosti  povolené v komentářích, popisech a dalších polích."
+"HTML značky a vlastnosti  povolené v komentářích, popisech a dalších polích."
 
 #: npgCore/admin_options/general.php:615
 msgid ""
 "Follow the form <em>tag</em> =&gt; (<em>attribute</em> =&gt; (<em>attribute</"
 "em> =&gt; (), <em>attribute</em> =&gt; ()...)))"
 msgstr ""
-"Dodržujte podobu <em>tag</em> =&gt; (<em>vlastnost</em> =&gt; (<em>vlastnost</"
-"em>=&gt; (), <em>vlastnost</em> =&gt; ()...)))"
+"Dodržujte podobu <em>značka</em> =&gt; (<em>vlastnost</em> =&gt; "
+"(<em>vlastnost</em>=&gt; (), <em>vlastnost</em> =&gt; ()...)))"
 
 #: npgCore/admin_options/general.php:617
 msgid ""
@@ -5045,8 +5045,9 @@ msgid ""
 "<em>tags</em>. The <em>tag matching</em> criteria is used for them."
 msgstr ""
 "Vyhledávání se provede ve všech vybraných polích na základě kritérií "
-"vyhledávání. Kritérium <em>Řetězec odpovídá</em> se použije na všechny pole s "
-"vyjímkou <em>tagů</em>. Pro ně se použije nastavení <em>Tag odpovídá</em>."
+"vyhledávání. Kritérium <em>Řetězec odpovídá</em> se použije na všechny pole "
+"s vyjímkou <em>štítků</em>. Pro ně se použije nastavení <em>Štítek "
+"odpovídá</em>."
 
 #: npgCore/admin_options/search.php:327
 msgid "<code>pattern</code>: match the target anywhere within the field"
@@ -5077,11 +5078,11 @@ msgid ""
 "locale. Otherwise generic matching is used, e.g. if the user is in the local "
 "<em>en_UK</em> he will view tags marked <em>en_US</em>."
 msgstr ""
-"Pokud je nastaveno <code>Tagy pro specifický jazyk</code>, vyhledávání bude "
-"ignorovat tagy v jiném jazyce než je ten uživatelův. <code>Specifický</code> "
-"znamená, že budou vyhledány pouze tagy v uživatelově jazyku. <code>Rodový</"
-"code> pak znamená, že pokud uživatelův jazyk je <em>en_UK</em>, bude vidět i "
-"tagy označené v <em>en_US</em>."
+"Pokud je nastaveno <code>Štítky pro specifický jazyk</code>, vyhledávání "
+"bude ignorovat štítky v jiném jazyce než je ten uživatelův. "
+"<code>Specifický</code> znamená, že budou vyhledány pouze štítky v "
+"uživatelově jazyku. <code>Rodový</code> pak znamená, že pokud uživatelův "
+"jazyk je <em>en_UK</em>, bude vidět i štítky označené v <em>en_US</em>."
 
 #: npgCore/admin_options/search.php:334
 msgid ""
@@ -5449,7 +5450,7 @@ msgstr ""
 
 #: npgCore/admin_options/theme.php:505
 msgid "Theme head &lt;title&gt; tag"
-msgstr "Oddělovač v tagu &lt;title&gt;"
+msgstr "Oddělovač ve značce &lt;title&gt;"
 
 #: npgCore/admin_options/theme.php:509
 msgid "List parents"
@@ -5461,7 +5462,7 @@ msgstr "oddělovač"
 
 #: npgCore/admin_options/theme.php:520
 msgid "Select if you want parent breadcrumbs and if so the separator for them."
-msgstr "Zaškrtněte, pokud chcete nastavit oddělovač do tagu &lt;title&gt;."
+msgstr "Zaškrtněte, pokud chcete nastavit oddělovač do značky &lt;title&gt;."
 
 #: npgCore/admin_options/theme.php:531
 #, php-format
@@ -7707,11 +7708,11 @@ msgstr ""
 
 #: npgCore/extensions/class-video.php:548
 msgid "Your browser does not support the audio tag"
-msgstr "Váš prohlížeč nepodporuje audio tag."
+msgstr "Váš prohlížeč nepodporuje značku audio."
 
 #: npgCore/extensions/class-video.php:569
 msgid "Your browser does not support the video tag"
-msgstr "Váš prohlížeč nepodporuje video tag."
+msgstr "Váš prohlížeč nepodporuje značku video."
 
 #: npgCore/extensions/class-video.php:575
 msgid "No multimedia extension installed for this format."
@@ -11720,7 +11721,7 @@ msgid ""
 "A plugin to print the most common HTML meta tags to the head of your site’s "
 "pages."
 msgstr ""
-"Plugin pro vložení nejběžnějších HTML meta tagů do hlavičky Vašeho webu."
+"Plugin pro vložení nejběžnějších HTML metaznaček do hlavičky Vašeho webu."
 
 #: npgCore/extensions/html_meta_tags.php:82
 msgid "Cache control"
@@ -11791,7 +11792,7 @@ msgstr "Google ověření webu"
 
 #: npgCore/extensions/html_meta_tags.php:126
 msgid "Insert the <em>content</em> portion of the meta tag supplied by Google."
-msgstr "Vložte část <em>obsahu</em> meta tagu dodaného společností Google."
+msgstr "Vložte část <em>obsahu</em> metaznačky dodané společností Google."
 
 #: npgCore/extensions/html_meta_tags.php:128
 msgid "Site logo"
@@ -11854,19 +11855,19 @@ msgid ""
 "Enter your Facebook app id. IF using this you also should enable the "
 "OpenGraph meta tags."
 msgstr ""
-"Zadejte své ID aplikace Facebook. POKUD ji používáte, měli byste také povolit "
-"meta tagy OpenGraph."
+"Zadejte své ID aplikace Facebook. POKUD ji používáte, měli byste také "
+"povolit metaznačky OpenGraph."
 
 #: npgCore/extensions/html_meta_tags.php:153
 msgid "HTML meta tags"
-msgstr "HTML meta tagy"
+msgstr "HTML metaznačky"
 
 #: npgCore/extensions/html_meta_tags.php:177
 msgid ""
 "Which of the HTML meta tags should be used. For info about these in detail "
 "please refer to the net."
 msgstr ""
-"Určuje, které HTML meta tagy budou použity. Další informace o nich prosím "
+"Určuje, které HTML metaznačky budou použity. Další informace o nich prosím "
 "hledejte na internetu."
 
 #: npgCore/extensions/html_meta_tags.php:191
@@ -13654,9 +13655,10 @@ msgid ""
 "If disabled the admin <em>tags</em> tab will not be present. Click on the "
 "<em>More information</em> icon for details."
 msgstr ""
-"<strong>Důležité:</strong> Tento plugin umožňuje „tagovat“ databázová pole. "
-"Pokud je zakázáno, záložka <em>Tagy</em> se v administraci nebude zobrazovat. "
-"Klikněte na ikonu <em>Více informací</em>, kde najdete další podrobnosti."
+"<strong>Důležité:</strong> Tento plugin umožňuje přiřazovat štítky "
+"databázovým polím. Pokud je zakázáno, záložka <em>Štítky</em> se v "
+"administraci nebude zobrazovat. Klikněte na ikonu <em>Více informací</em>, "
+"kde najdete další podrobnosti."
 
 #: npgCore/extensions/optionalObjectFields.php:69
 #: npgCore/extensions/optionalObjectFields.php:128 themes/paradigm/image.php:59
@@ -13668,15 +13670,15 @@ msgstr "Místo"
 #: npgCore/extensions/optionalObjectFields.php:235
 #: npgCore/extensions/optionalObjectFields.php:267
 msgid "Clear tags"
-msgstr "Smazat tagy"
+msgstr "Smazat štítky"
 
 #: npgCore/extensions/optionalObjectFields.php:85
 msgid "Add tags to images"
-msgstr "Přidat tagy k fotografiím"
+msgstr "Přidat štítky k fotografiím"
 
 #: npgCore/extensions/optionalObjectFields.php:86
 msgid "Clear tags of images"
-msgstr "Smazat tagy fotografií"
+msgstr "Smazat štítky fotografií"
 
 #: npgCore/extensions/optionalObjectFields.php:103
 msgid "Set as thumbnail for"
@@ -13696,11 +13698,11 @@ msgstr "Copyright"
 
 #: npgCore/extensions/optionalObjectFields.php:204
 msgid "Add tags to articles"
-msgstr "Přidat tagy ke článkům"
+msgstr "Přidat štítky ke článkům"
 
 #: npgCore/extensions/optionalObjectFields.php:205
 msgid "Clear tags of articles"
-msgstr "Smazat tagy u článků"
+msgstr "Smazat štítky u článků"
 
 #: npgCore/extensions/optionalObjectFields.php:214
 #: npgCore/extensions/optionalObjectFields.php:244
@@ -13718,7 +13720,7 @@ msgstr "fotografie v plné velikosti"
 
 #: npgCore/extensions/optionalObjectFields.php:474
 msgid "No tags assigned"
-msgstr "nejsou přiřazeny žádné tagy"
+msgstr "nejsou přiřazeny žádné štítky"
 
 #: npgCore/extensions/optionalObjectFields.php:486
 msgid "Add"
@@ -14958,7 +14960,7 @@ msgid ""
 "search."
 msgstr ""
 "Poskytuje funkci pro získání souvisejících položek k položce na základě "
-"vyhledávání podle tagů."
+"vyhledávání podle štítků."
 
 #: npgCore/extensions/related_items.php:163
 msgid "Related Albums"
@@ -16542,11 +16544,11 @@ msgstr ""
 
 #: npgCore/extensions/tagFromSearch.php:19
 msgid "Facilitates assigning unique tags to related objects."
-msgstr "Možnost přiřazovat souvisejícím objektům jedinečné tagy."
+msgstr "Možnost přiřazovat souvisejícím objektům jedinečné štítky."
 
 #: npgCore/extensions/tagFromSearch.php:27
 msgid "Tags only searches"
-msgstr "Vyhledávání pouze podle tagů"
+msgstr "Vyhledávání pouze podle štítků"
 
 #: npgCore/extensions/tagFromSearch.php:28
 msgid ""
@@ -16554,7 +16556,7 @@ msgid ""
 "<em>Tags rights</em>."
 msgstr ""
 "Vyhledávání návštěvníků omezit na pole <code>tags</code>, pokud nemají "
-"<em>oprávnění ke správě tagů</em>."
+"<em>oprávnění ke správě štítků</em>."
 
 #: npgCore/extensions/tagFromSearch.php:38
 #, fuzzy
@@ -16630,11 +16632,11 @@ msgstr "Položky:"
 
 #: npgCore/extensions/tag_extras.php:14
 msgid "Provides functions to print a tag cloud of all tags from an object."
-msgstr "Poskytuje funkce pro tisk tag cloudu všech tagů z objektu."
+msgstr "Poskytuje funkce pro tisk mraku štítků ze všech štítků objektu."
 
 #: npgCore/extensions/tag_suggest.php:19
 msgid "Enables jQuery tag suggestions on the search field."
-msgstr "Povoluje JQuery nápovědu tagů ve vyhledávacím poli."
+msgstr "Povoluje JQuery nápovědu štítků ve vyhledávacím poli."
 
 #: npgCore/extensions/tag_suggest.php:35
 msgid "threshold"
@@ -16642,7 +16644,7 @@ msgstr "Minimální počet"
 
 #: npgCore/extensions/tag_suggest.php:38
 msgid "Only tags with at least this number of uses will be suggested."
-msgstr "Pouze tagy s minimálně tímto počtem použití budou napovídány."
+msgstr "Pouze štítky s minimálně tímto počtem použití budou napovídány."
 
 #: npgCore/extensions/tagsFromMetadata.php:27
 msgid "Extracts metadata from images and <code>XMP</code> sidecar files."
@@ -16650,11 +16652,11 @@ msgstr "Extrahuje metadata z fotografií a vedlejších <code>XMP</code> soubor�
 
 #: npgCore/extensions/tagsFromMetadata.php:45
 msgid "Metadata to tag"
-msgstr "Převod metadat na tagy"
+msgstr "Převod metadat na štítky"
 
 #: npgCore/extensions/tagsFromMetadata.php:47
 msgid "Select the metadata items that will be tagged."
-msgstr "Vyberte položky metadat, z nichž budou vytvořeny tagy."
+msgstr "Vyberte položky metadat, z nichž budou vytvořeny štítky."
 
 #: npgCore/extensions/themeSwitcher.php:23
 msgid "Allow a visitor to select the theme of the gallery."
@@ -18211,16 +18213,15 @@ msgstr "vynulovat počítadlo"
 
 #: npgCore/extensions/zenpage/admin-functions.php:1680
 msgid "Tags added to selected items"
-msgstr "Tagy přidány k vybraným položkám"
+msgstr "Štítky přidány k vybraným položkám"
 
 #: npgCore/extensions/zenpage/admin-functions.php:1683
 msgid "Tags cleared from selected items"
-msgstr "Tagy odstraněny od vybraných položek"
+msgstr "Štítky odstraněny od vybraných položek"
 
 #: npgCore/extensions/zenpage/admin-functions.php:1686
-#, fuzzy
 msgid "Tags added to articles of selected items"
-msgstr "Tagy přidány články z vybraných položek"
+msgstr "Štítky přidány k článkům z vybraných položek"
 
 #: npgCore/extensions/zenpage/admin-functions.php:1689
 #, fuzzy
@@ -19532,7 +19533,7 @@ msgstr ""
 
 #: npgCore/lib-auth.php:909 npgCore/lib-auth.php:1028
 msgid "Users with this right may make additions and changes to the set of tags."
-msgstr "Uživatelé s tímto oprávněním mohou přidávat a měnit skupiny tagů."
+msgstr "Uživatelé s tímto oprávněním mohou přidávat a měnit skupiny štítků."
 
 #: npgCore/lib-auth.php:915 npgCore/lib-auth.php:1033
 msgid "Users with this right may make changes on the options."
@@ -25987,7 +25988,7 @@ msgstr "Zobrazit fotografii: %s"
 
 #: npgCore/template-functions.php:3677 themes/paradigm/functions.php:131
 msgid "No popular tags"
-msgstr "Žádné oblíbené tagy"
+msgstr "Žádné oblíbené štítky"
 
 #: npgCore/template-functions.php:3891 npgCore/template-functions.php:3903
 #, fuzzy
@@ -27586,11 +27587,11 @@ msgstr "Zaškrtněte pro možnost vyhledávání."
 
 #: themes/ardoise/themeoptions.php:86
 msgid "Show Tags"
-msgstr "Zobrazit tagy:"
+msgstr "Zobrazit štítky:"
 
 #: themes/ardoise/themeoptions.php:88
 msgid "Check to show a tag cloud with all the tags of the gallery."
-msgstr "Zaškrtněte pro zobrazení tag cloudu se všemi tagy z galerie."
+msgstr "Zaškrtněte pro zobrazení mraku štítků se všemi štítky z galerie."
 
 #: themes/ardoise/themeoptions.php:90
 msgid "Show Image Statistic strip"
@@ -27705,7 +27706,7 @@ msgstr "Seznam alb"
 #: themes/zenpage/news.php:84 themes/zenpage/news.php:120
 #: themes/zenpage/pages.php:53
 msgid "<strong>Tags:</strong>"
-msgstr "<strong>Tagy:</strong>"
+msgstr "<strong>Štítky:</strong>"
 
 #: themes/basic/archive.php:39 themes/effervescence+/archive.php:63
 #: themes/garland/archive.php:49
@@ -27719,7 +27720,7 @@ msgstr "Fotografie podle data"
 #: themes/mobile/archive.php:45 themes/paradigm/includes/sidebar.php:48
 #: themes/zenpage/archive.php:52
 msgid "Popular Tags"
-msgstr "Oblíbené tagy"
+msgstr "Oblíbené štítky"
 
 #: themes/basic/contact.php:26 themes/basic/contact.php:29
 #: themes/basic/index.php:104 themes/effervescence+/contact.php:62
@@ -28008,8 +28009,8 @@ msgid ""
 "thumbnails and to filter them based on their tags."
 msgstr ""
 "Pro stránky alb použijte <a href=\"https://isotope.metafizzy.co/\" "
-"target=\"_blank\">isotope jQuery plugin</a>. Toto rozložení umožňuje zobrazit "
-"neoříznuté náhledy a filtrovat je na základě jejich tagů."
+"target=\"_blank\">isotope jQuery plugin</a>. Toto rozložení umožňuje "
+"zobrazit neoříznuté náhledy a filtrovat je na základě jejich štítků."
 
 #: themes/bootstrap/themeoptions.php:126
 msgid ""
@@ -28058,7 +28059,7 @@ msgstr "V horním menu zobrazí odkaz Archív."
 #: themes/bootstrap/themeoptions.php:160
 msgid ""
 "Check to show a tag cloud in Archive list, with all the tags of the gallery."
-msgstr "Zaškrtněte pro zobrazení tag cloudu (ze všech tagů) v Archívu."
+msgstr "Zaškrtněte pro zobrazení mraku štítků (ze všech štítků) v Archívu."
 
 #: themes/bootstrap/themeoptions.php:162
 msgid "Exif"
@@ -28598,7 +28599,7 @@ msgstr "« Předchozí album"
 #: themes/garland/news.php:127 themes/garland/pages.php:69
 #: themes/garland/summary.php:86
 msgid "Tags: "
-msgstr "Tagy: "
+msgstr "Štítky: "
 
 #: themes/garland/album.php:157
 #, fuzzy, php-format
@@ -28664,7 +28665,7 @@ msgstr "Povolit cloud"
 
 #: themes/garland/themeoptions.php:86
 msgid "Set to enable tag cloud for album page."
-msgstr "Zaškrtněte, chcete-li na stránce alba povolit tag cloud."
+msgstr "Zaškrtněte, chcete-li na stránce alba povolit mrak štítků."
 
 #: themes/garland/themeoptions.php:105
 #, fuzzy
@@ -29316,7 +29317,7 @@ msgstr "Přímý odkaz"
 
 #: themes/mobile/image.php:66
 msgid "Tags:"
-msgstr "Tagy:"
+msgstr "Štítky:"
 
 #: themes/mobile/image.php:75
 msgid "View meta data"
@@ -43296,7 +43297,7 @@ msgstr "Střední rozmazání"
 msgid "Strong blur (colours only)"
 msgstr "Silné rozmazání (jen barvy)"
 
-msgid "The lighter the blur, the more of the cover photo can be recognised. Keep it strong for private client albums."
+msgid "The lighter the blur, the more of the cover image can be recognised. Keep it strong for private client albums."
 msgstr "Čím slabší rozmazání, tím víc je z titulní fotografie poznat. U soukromých klientských alb nechte silné."
 
 msgid "Albums on the home page"
@@ -43324,7 +43325,7 @@ msgid "Show a strip with the latest four references on the home page."
 msgstr "Zobrazit na úvodní stránce pás se čtyřmi nejnovějšími referencemi."
 
 msgid "Numbers of images, albums, pages and news and a cloud of the most used tags at the bottom of the home page (cached for 6 hours)."
-msgstr "Počty fotografií, alb, stránek a novinek a oblak nejpoužívanějších štítků dole na úvodní stránce (ukládá se na 6 hodin)."
+msgstr "Počty fotografií, alb, stránek a novinek a mrak nejpoužívanějších štítků dole na úvodní stránce (ukládá se na 6 hodin)."
 
 msgid "Login page: welcome text"
 msgstr "Přihlášení: uvítací text"
@@ -43366,10 +43367,26 @@ msgid "Filter chips in albums"
 msgstr "Filtrační štítky v albech"
 
 msgid "Chips with the tags of the images on the page that filter the album without reloading. Uses one extra database query per image; disable it for albums with very many images per page."
-msgstr "Štítky podle tagů fotografií na stránce, které filtrují album bez načítání stránky. Používá jeden dotaz do databáze navíc na každou fotografii; u alb s velmi mnoha fotografiemi na stránce vypněte."
+msgstr ""
+"Tlačítka se štítky fotografií na stránce, která filtrují album bez načítání "
+"stránky. Používá jeden dotaz do databáze navíc na každou fotografii; u alb s"
+" velmi mnoha fotografiemi na stránce vypněte."
 
 msgid "Show similar images (shared tags, otherwise the same album) below the image."
-msgstr "Zobrazit pod fotografií podobné fotografie (společné tagy, jinak stejné album)."
+msgstr ""
+"Zobrazit pod fotografií podobné fotografie (společné štítky, jinak stejné "
+"album)."
+
+msgid "\"Read the story\" link on all cards"
+msgstr "Odkaz „Číst příběh“ u všech karet"
+
+msgid ""
+"The small cards get the \"Read the story\" link too, in the news list and on"
+" the home page (the large first card always has it). Useful for a blog with "
+"longer articles."
+msgstr ""
+"Odkaz „Číst příběh“ mají i malé karty, v seznamu novinek i na úvodní stránce"
+" (velká první karta ho má vždy). Hodí se pro blog s delšími články."
 
 msgid "Use the \"menu_manager\" menu named \"atelier\" instead of the standard menu."
 msgstr "Použít menu „atelier“ z pluginu menu_manager místo standardního menu."

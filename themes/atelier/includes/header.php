@@ -173,7 +173,11 @@ switch ($_gallery_page) {
 				<nav id="site-nav" class="site-nav" aria-label="<?php echo gettext('Menu'); ?>">
 					<ul class="site-nav__list">
 						<?php if (extensionEnabled('menu_manager') && getThemeOption('zpB_custom_menu')) { ?>
-							<?php printCustomMenu('atelier', 'list-top', '', 'active'); ?>
+							<?php
+							// the theme's list is already open: only the items are printed, without the <ul> of the menu
+							// all levels are printed: the sub-levels are shown as a drop-down (see base.css)
+							printCustomMenu('atelier', 'list', '', 'active', 'site-nav__sub', 'active', true, false, false);
+							?>
 						<?php } else { ?>
 							<?php if (getOption('zpB_homepage')) { ?>
 								<li<?php echo (isset($isHomePage) && $isHomePage) ? ' class="active"' : ''; ?>>

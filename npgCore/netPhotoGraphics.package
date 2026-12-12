@@ -118,7 +118,6 @@ themes/atelier/includes/print_googlemap.php
 themes/atelier/includes/print_image_thumb.php
 themes/atelier/includes/print_login.php
 themes/atelier/includes/print_map.php
-themes/atelier/includes/print_news.php
 themes/atelier/includes/print_osm.php
 themes/atelier/includes/print_pagination.php
 themes/atelier/js
@@ -2172,11 +2171,12 @@ plugins/zenphotoCompatibilityPack.php
 %core%/js/jQuery/jquery-migrate-3.5.0.js
 %core%/js/jQuery/jquery-migrate-3.5.0.min.js
 %core%/js/jQueryui
-%core%/js/jQueryui/instructions.txt
-%core%/js/jQueryui/jquery-ui-1.14.0.min.css
-%core%/js/jQueryui/jquery-ui-1.14.0.min.js
-%core%/js/jQueryui/jquery-ui-1.14.0.structure.min.css
-%core%/js/jQueryui/jquery-ui-1.14.0.theme.min.css
+%core%/js/jQueryui/AUTHORS.txt
+%core%/js/jQueryui/jquery-ui-1.14.2.min.css
+%core%/js/jQueryui/jquery-ui-1.14.2.min.js
+%core%/js/jQueryui/jquery-ui-1.14.2.structure.min.css
+%core%/js/jQueryui/jquery-ui-1.14.2.theme.min.css
+%core%/js/jQueryui/LICENSE.txt
 %core%/js/jQueryui/i18n
 %core%/js/jQueryui/i18n/datepicker-af.js
 %core%/js/jQueryui/i18n/datepicker-ar-DZ.js

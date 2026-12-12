@@ -1,5 +1,5 @@
 <?php
-/* Masonry of the photos on the page. Thumbnails are not cropped, so the aspect ratios are kept. */
+/* Masonry of the images on the page. Thumbnails are not cropped, so the aspect ratios are kept. */
 $_atelier_filter = atelier_option('atelier_album_filter', true) && !in_array($_gallery_page, array('search.php')) && (int) getOption('images_per_page') <= 80;
 $_atelier_tagset = array();
 ob_start();

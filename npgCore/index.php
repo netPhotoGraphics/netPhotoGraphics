@@ -180,11 +180,11 @@ if (TEST_RELEASE) {
 	$first = $last = array_shift($_Script_processing_timer);
 
 	foreach ($_Script_processing_timer as $step => $cur) {
-		printf('<!-- ' . gettext('Script processing %1$s:%2$.6f seconds') . " -->\n", $step, $cur - $last);
+		printf('<!-- ' . gettext('Script processing %1$s: %2$.6f seconds') . " -->\n", $step, $cur - $last);
 		$last = $cur;
 	}
 	if (count($_Script_processing_timer) > 1) {
-		printf('<!-- ' . gettext('Script processing total:%1$.6f seconds') . " -->\n", $last - $first);
+		printf('<!-- ' . gettext('Script processing total: %1$.6f seconds') . " -->\n", $last - $first);
 	}
 }
 $_HTML_cache->endHTMLCache();

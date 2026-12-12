@@ -1,5 +1,5 @@
 <?php
-/* Photo map: all geotagged photos on one map, loaded by viewport (see atelier_geoEndpoint) */
+/* Image map: all geotagged images on one map, loaded by viewport (see atelier_geoEndpoint) */
 if (!defined('WEBPATH')) {
     die();
 }

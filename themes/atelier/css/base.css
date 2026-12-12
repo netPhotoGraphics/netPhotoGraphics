@@ -115,6 +115,16 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 :root[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 .site-nav__list li ul { display: none; }
 
+/* sub-menu of the custom menu (menu_manager): a drop-down, no script needed */
+.site-nav__list > li { position: relative; }
+.site-nav__list > li > ul.site-nav__sub { position: absolute; top: 100%; left: 0; z-index: 50; width: max-content; padding: .35rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.site-nav__list > li:hover > ul.site-nav__sub, .site-nav__list > li:focus-within > ul.site-nav__sub { display: block; }
+.site-nav__list > li > ul.site-nav__sub a { display: flex; width: 100%; white-space: nowrap; }
+.site-nav__list > li:has(> ul.site-nav__sub) > a::before { content: ""; order: 1; width: .4em; height: .4em; margin-left: .1rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.1em) rotate(45deg); }
+/* the menu_manager prints the page that is open as plain text, without a link: give it the look of an active item */
+.site-nav__list li.active:not(:has(> a)) { position: relative; display: flex; align-items: center; padding: .55rem .8rem; border-radius: var(--radius-sm); color: var(--accent); font-size: .95rem; line-height: 1.2; }
+.site-nav__list li.active:not(:has(> a))::after { content: ""; position: absolute; left: .8rem; right: .8rem; bottom: .2rem; height: 2px; background: var(--accent); border-radius: 2px; }
+
 @media (max-width: 960px) {
 	.site-logo { flex: 1 1 auto; min-width: 0; font-size: 1.25rem; overflow-wrap: anywhere; }
 	.nav-toggle { display: inline-flex; }
@@ -129,6 +139,12 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 	.site-nav__list a, .site-nav__button { padding: .9rem .25rem; width: 100%; font-size: 1.05rem; }
 	.site-nav__list .active > a::after, .site-nav__list a.active::after { left: .25rem; right: auto; width: 2rem; bottom: .45rem; }
 	.site-nav__label { display: inline; }
+	
+	/* in the opened mobile menu the sub-menu is simply an indented list */
+	.site-nav__list li.active:not(:has(> a)) { padding: .9rem .25rem; font-size: 1.05rem; }
+	.site-nav__list li.active:not(:has(> a))::after { left: .25rem; right: auto; width: 2rem; bottom: .45rem; }
+	.site-nav__list > li > ul.site-nav__sub { display: block; position: static; padding: 0 0 0 1rem; background: none; border: 0; box-shadow: none; }
+	.site-nav__list > li:has(> ul.site-nav__sub) > a::before { display: none; }
 }
 body:has(#admin_tb) .site-header__inner { padding-right: 2.25rem; }
 

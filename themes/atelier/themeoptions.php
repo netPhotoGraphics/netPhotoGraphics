@@ -57,6 +57,7 @@ class ThemeOptions {
         setThemeOptionDefault('zpB_show_exif', true);
         setThemeOptionDefault('atelier_album_filter', true);
         setThemeOptionDefault('atelier_similar', true);
+        setThemeOptionDefault('atelier_story_more', false);
         setThemeOptionDefault('zpB_show_stats', false);
         setThemeOptionDefault('zpB_custom_menu', false);
 
@@ -124,7 +125,7 @@ class ThemeOptions {
                 'desc' => gettext('Albums with a password show a blurred version of their cover image with a lock instead of the plain lock picture. Only a tiny 24 px image is sent to visitors (a few colour blocks, no detail). Needs the nPG option "lock image for protected albums" to be on.')),
             gettext('Blur strength') => array('order' => 1.59, 'key' => 'atelier_blur_amount', 'type' => OPTION_TYPE_SELECTOR,
                 'selections' => array(gettext('Light blur (a hint of the image)') => 'light', gettext('Medium blur') => 'medium', gettext('Strong blur (colours only)') => 'strong'),
-                'desc' => gettext('The lighter the blur, the more of the cover photo can be recognised. Keep it strong for private client albums.')),
+                'desc' => gettext('The lighter the blur, the more of the cover image can be recognised. Keep it strong for private client albums.')),
             gettext('Albums on the home page') => array('order' => 1.6, 'key' => 'atelier_home_albums', 'type' => OPTION_TYPE_TEXTBOX,
                 'desc' => gettext('Up to 4 album folders separated by commas. Empty = the first albums of the gallery.')),
             gettext('"About me" page') => array('order' => 1.7, 'key' => 'atelier_about_page', 'type' => OPTION_TYPE_TEXTBOX,
@@ -162,6 +163,8 @@ class ThemeOptions {
                 'desc' => gettext('Chips with the tags of the images on the page that filter the album without reloading. Uses one extra database query per image; disable it for albums with very many images per page.')),
             gettext('Similar images') => array('order' => 13, 'key' => 'atelier_similar', 'type' => OPTION_TYPE_CHECKBOX,
                 'desc' => gettext('Show similar images (shared tags, otherwise the same album) below the image.')),
+            gettext('"Read the story" link on all cards') => array('order' => 13.5, 'key' => 'atelier_story_more', 'type' => OPTION_TYPE_CHECKBOX,
+                'desc' => gettext('The small cards get the "Read the story" link too, in the news list and on the home page (the large first card always has it). Useful for a blog with longer articles.')),
             gettext('Use custom menu') => array('order' => 14, 'key' => 'zpB_custom_menu', 'type' => OPTION_TYPE_CHECKBOX,
                 'desc' => gettext('Use the "menu_manager" menu named "atelier" instead of the standard menu.')),
             gettext('Footer statistics') => array('order' => 15, 'key' => 'zpB_show_stats', 'type' => OPTION_TYPE_CHECKBOX,

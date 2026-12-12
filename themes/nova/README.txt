@@ -1,4 +1,4 @@
-Nova 1.1 - theme for netPhotoGraphics
+Nova - theme for netPhotoGraphics
 =======================================
 
 A modern, responsive photo gallery theme without Bootstrap or other frameworks.

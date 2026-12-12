@@ -76,9 +76,9 @@
             }
         });
 
-        /* failed login -> reopen the dialog */
+        /* failed login or a step of the password reset -> reopen the dialog */
         var login = document.getElementById('login-dialog');
-        if (login && login.querySelector('.alert, .errorbox') && typeof login.showModal === 'function') {
+        if (login && (login.querySelector('.alert, .errorbox') || /[?&]logon_step=/.test(window.location.search)) && typeof login.showModal === 'function') {
             login.showModal();
         }
 
@@ -102,7 +102,7 @@
             });
         }
 
-        /* album filter chips (tags of the photos on this page) */
+        /* album filter chips (tags of the images on this page) */
         var bar = $('[data-filter-bar]'), wall = $('.masonry[data-filterable]');
         if (bar && wall) {
             bar.addEventListener('click', function (e) {
@@ -121,7 +121,7 @@
             });
         }
 
-        /* small map of the photo */
+        /* small map of the image */
         var pm = document.getElementById('atelier-photomap');
         if (pm && window.L) {
             var pos = [parseFloat(pm.getAttribute('data-lat')), parseFloat(pm.getAttribute('data-lon'))];
