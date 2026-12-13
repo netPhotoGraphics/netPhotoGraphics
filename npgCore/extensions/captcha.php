@@ -101,14 +101,6 @@ class captcha {
 			<?php echo $captcha['html']; ?>
 		</span>
 		<script>
-			function captcha_scale() {
-				scale = $('#__npg_captcha_scale').val();
-				scale = 1 + (scale - 1) / 10;
-				newpath = path;
-				nbase = $('#npg_captcha_image_loc').html().replace(/src=".+?"/g, 'src="' + newpath + '"');
-				nbase = nbase.replace(/scale:.+;/g, 'scale: ' + scale + ';');
-				$('#npg_captcha_image_loc').html(nbase);
-			}
 			var path = '<?php echo $matches[1]; ?>';
 			window.addEventListener('load', function () {
 				if ($('#__npg_captcha_font_size').prop('disabled')) {
