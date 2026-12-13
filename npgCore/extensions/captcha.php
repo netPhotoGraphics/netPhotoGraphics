@@ -85,7 +85,7 @@ class captcha {
 				gettext('Scale image') => array('key' => 'npg_captcha_scale', 'type' => OPTION_TYPE_SLIDER,
 						'onChange' => 'captcha_scale',
 						'showValue' => false,
-						'limits' => array('min' => 0, 'max' => 9),
+						'limits' => array('min' => -5, 'max' => 19),
 						'order' => 5,
 						'desc' => gettext('Scale the captcha image.')),
 				'' => array('key' => 'npg_captcha_image', 'type' => OPTION_TYPE_CUSTOM,
@@ -98,21 +98,22 @@ class captcha {
 	function handleOption($key, $cv) {
 		$captcha = $this->getCaptcha(NULL);
 		preg_match('/src=\"(.*?)\"/', $captcha['html'], $matches);
+		$captcha['html'] = str_replace('<br><label for="code" class="captcha_label"></label>', '', $captcha['html']);
 		?>
 		<span id="npg_captcha_image_loc">
 			<?php echo $captcha['html']; ?>
 		</span>
 		<script>
-			var current_scale = 1;
+			var current_scale = <?php echo getOption('npg_captcha_scale'); ?>;
+			var path = '<?php echo $matches[1]; ?>';
+
 			function captcha_scale(v) {
 				current_scale = v;
 				scale = 1 + v / 10;
-				newpath = path;
-				nbase = $('#npg_captcha_image_loc').html().replace(/src=".+?"/g, 'src="' + newpath + '"');
-				nbase = nbase.replace(/scale:.+;/g, 'scale: ' + scale + ';');
+				nbase = $('#npg_captcha_image_loc').html().replace(/scale:.+;/g, 'scale: ' + scale + ';');
 				$('#npg_captcha_image_loc').html(nbase);
 			}
-			var path = '<?php echo $matches[1]; ?>';
+
 			window.addEventListener('load', function () {
 				if ($('#__npg_captcha_font_size').prop('disabled')) {
 					$('#tr_captcha_npg_captcha_font_size').hide();
@@ -123,9 +124,12 @@ class captcha {
 				$('#__npg_captcha_font').change(function () {
 					newpath = path + '&amp;f=' + $('#__npg_captcha_font').val() + '&amp;p=' + $('#__npg_captcha_font_size').val();
 					nbase = $('#npg_captcha_image_loc').html().replace(/src=".+?"/g, 'src="' + newpath + '"');
+					$('#npg_captcha_image_loc').html(nbase);
+
 					suffix = $('#__npg_captcha_font').val().split('.').pop().toLowerCase();
 					if (suffix == 'ttf') {
-						nbase = nbase.replace(/scale:.+;/g, 'scale: 1;');
+						nbase = nbase.replace(/scale:.+;/g, 'scale: 1;');	//TTF use font size
+						$('#npg_captcha_image_loc').html(nbase);
 						$('#tr_captcha_npg_captcha_font_size').show();
 						$('#__npg_captcha_font_size').prop('disabled', '');
 						$('#tr_captcha_npg_captcha_scale').hide();
@@ -135,7 +139,6 @@ class captcha {
 						$('#__npg_captcha_font_size').prop('disabled', 'disabled');
 						$('#tr_captcha_npg_captcha_scale').show();
 					}
-					$('#npg_captcha_image_loc').html(nbase);
 				});
 				$('#__npg_captcha_font_size').change(function () {
 					newpath = path + '&amp;f=' + $('#__npg_captcha_font').val() + '&amp;p=' + $('#__npg_captcha_font_size').val();
@@ -209,8 +212,7 @@ class captcha {
 		global $_HTML_cache;
 		$_HTML_cache->abortHTMLCache(true);
 		$captcha_len = getOption('npg_captcha_length');
-		$scale = getOption('npg_captcha_scale');
-		$scale = '1.' . ($scale - 1);
+		$scale = 1 + getOption('npg_captcha_scale') / 10;
 		$key = $this->getCaptchaKey();
 		$lettre = getOption('npg_captcha_string');
 		$numlettre = strlen($lettre) - 1;
@@ -223,7 +225,7 @@ class captcha {
 		$code = sha1($cypher);
 		query('DELETE FROM ' . prefix('captcha') . ' WHERE `ptime`<' . (time() - 3600), false); // expired tickets
 		query("INSERT INTO " . prefix('captcha') . " (ptime, hash) VALUES (" . db_quote(time()) . "," . db_quote($code) . ")", false);
-		$html = '<br ><label for="code" class="captcha_label">' . $prompt . '</label><img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '" alt="Code" style="scale: ' . $scale . ';" />';
+		$html = '<br><label for="code" class="captcha_label">' . $prompt . '</label><img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '" alt="Code" style="scale: ' . $scale . ';" />';
 		$input = '<input type="text" id="code" name="code" class="captchainputbox" required />';
 		$hidden = '<input type="hidden" name="code_h" value="' . $code . '" />';
 		return array('input' => $input, 'html' => $html, 'hidden' => $hidden);
