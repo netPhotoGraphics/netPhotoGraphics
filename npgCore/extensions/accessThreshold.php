@@ -70,8 +70,10 @@ class accessThreshold {
 						'order' => 5,
 						'desc' => gettext('The number unique (by masked IP address segments) access attempts to keep.')),
 				gettext('Sensitivity') => array('key' => 'accessThreshold_SIGNIFICANT', 'type' => OPTION_TYPE_SLIDER,
-						'min' => accessThreshold_min_SIGNIFICANT,
-						'max' => min((int) (MySQL_CONNECTIONS * 0.75), 25),
+						'limits' => array(
+								'min' => accessThreshold_min_SIGNIFICANT,
+								'max' => min((int) (MySQL_CONNECTIONS * 0.75), 25)
+						),
 						'order' => 2.5,
 						'desc' => gettext('The minimum number of accesses for the Threshold to be valid.')),
 				gettext('Threshold') => array('key' => 'accessThreshold_THRESHOLD', 'type' => OPTION_TYPE_NUMBER,
@@ -81,8 +83,10 @@ class accessThreshold {
 						'order' => 1,
 						'desc' => gettext('The access interval is reset if the last access is was more than this many seconds ago.')),
 				gettext('Selectivity') => array('key' => 'accessThreshold_SENSITIVITY', 'type' => OPTION_TYPE_SLIDER,
-						'min' => 1,
-						'max' => $max,
+						'limits' => array(
+								'min' => 1,
+								'max' => $max
+						),
 						'order' => 4,
 						'desc' => gettext('The number of IP address segments of the address that are considered significant.') . ' ' . sprintf(gettext('For instance %1$s would consolidate all hosts on a subnet. %2$s would consolidate the subnet and its hosts.'), $max - 1, $max - 2)),
 				gettext('Display') => array('key' => 'accessThreshold_LIMIT', 'type' => OPTION_TYPE_NUMBER,
