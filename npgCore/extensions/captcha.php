@@ -212,7 +212,7 @@ class captcha {
 		global $_HTML_cache;
 		$_HTML_cache->abortHTMLCache(true);
 		$captcha_len = getOption('npg_captcha_length');
-		if (strtolower(getSuffix(getOption('npg_captcha_font')))) {
+		if (strtolower(getSuffix(getOption('npg_captcha_font'))) == 'ttf') {
 			$scale = 1;
 		} else {
 			$scale = 1 + getOption('npg_captcha_scale') / 10;
