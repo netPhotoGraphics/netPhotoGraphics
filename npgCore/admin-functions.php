@@ -806,7 +806,7 @@ function printAdminHeader($tab, $subtab = NULL) {
 	 * @param int $max
 	 * @param int $v current value
 	 */
-	function putSlider($text, $postkey, $min, $max, $v, $showValue = true) {
+	function putSlider($text, $postkey, $min, $max, $v, $showValue = true, $onChange = null) {
 		?>
 		<style>
 			#<?php echo $postkey; ?>-handle {
@@ -820,11 +820,10 @@ function printAdminHeader($tab, $subtab = NULL) {
 		</style>
 		<span id="slider_display-<?php echo $postkey; ?>" class="slider">
 			<?php echo $text; ?>
-			<input type="hidden" id="<?php echo $postkey; ?>" name="<?php echo $postkey; ?>" size="2" value="<?php echo $v; ?>" onchange="$('#slider-<?php echo $postkey; ?>').slider('value', $('#<?php echo $postkey; ?>').val());"/>
+			<input type="hidden" id="<?php echo $postkey; ?>" name="<?php echo $postkey; ?>" size="2" value="<?php echo $v; ?>" />
 		</span>
 
 		<script>
-
 			$(function () {
 				var handle = $("#<?php echo $postkey; ?>-handle");
 				$("#slider-<?php echo $postkey; ?>").slider({
@@ -850,6 +849,11 @@ function printAdminHeader($tab, $subtab = NULL) {
 	}
 	?>
 						$("#<?php echo $postkey; ?>").val(ui.value);
+	<?php
+	if ($onChange) {
+		echo "$onChange(ui.value);";
+	}
+	?>
 					}
 				});
 				$("#<?php echo $postkey; ?>").val($("#slider-<?php echo $postkey; ?>").slider("value"));
@@ -1426,10 +1430,20 @@ function printAdminHeader($tab, $subtab = NULL) {
 								$min = $row['min'];
 								$max = $row['max'];
 							}
+							if (isset($row['onChange'])) {
+								$onChange = $row['onChange'];
+							} else {
+								$onChange = null;
+							}
+							if (isset($row['showValue'])) {
+								$showValue = $row['showValue'];
+							} else {
+								$showValue = true;
+							}
 							?>
 							<td class="option_value" style="margin:0; padding:0">
 								<input type="hidden" name="<?php echo CUSTOM_OPTION_PREFIX . 'slider-' . $postkey; ?>" value="1" />
-								<?php putSlider('', $postkey, $min, $max, $v); ?>
+								<?php putSlider('', $postkey, $min, $max, $v, $showValue, $onChange); ?>
 							</td>
 							<?php
 							break;
