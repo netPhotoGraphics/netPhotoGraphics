@@ -83,7 +83,7 @@ class captcha {
 						'disabled' => getSuffix(getOption('npg_captcha_font')) != 'ttf',
 						'desc' => gettext('The size to use if the font is scalable (<em>TTF</em> fonts.)')),
 				gettext('Scale image') => array('key' => 'npg_captcha_scale', 'type' => OPTION_TYPE_NUMBER,
-						'limits' => array('min' => 1, 'max' => 11),
+						'limits' => array('min' => 1, 'max' => 10),
 						'order' => 5,
 						'desc' => gettext('Scale the captcha image.')),
 				'' => array('key' => 'npg_captcha_image', 'type' => OPTION_TYPE_CUSTOM,
@@ -97,7 +97,6 @@ class captcha {
 		$captcha = $this->getCaptcha(NULL);
 		preg_match('/src=\"(.*?)\"/', $captcha['html'], $matches);
 		?>
-		<br clear=""all">
 		<span id="npg_captcha_image_loc">
 			<?php echo $captcha['html']; ?>
 		</span>
@@ -122,12 +121,12 @@ class captcha {
 					newpath = path + '&amp;f=' + $('#__npg_captcha_font').val() + '&amp;p=' + $('#__npg_captcha_font_size').val();
 					nbase = $('#npg_captcha_image_loc').html().replace(/src=".+?"/g, 'src="' + newpath + '"');
 					nbase = nbase.replace(/scale:.+;/g, 'scale: 1;');
+					$('#__npg_captcha_scale').val(1);
 					$('#npg_captcha_image_loc').html(nbase);
 					suffix = $('#__npg_captcha_font').val().split('.').pop().toLowerCase();
 					if (suffix == 'ttf') {
 						$('#tr_captcha_npg_captcha_font_size').show();
 						$('#__npg_captcha_font_size').prop('disabled', '');
-						$('#__npg_captcha_scale').val(1);
 						$('#tr_captcha_npg_captcha_scale').hide();
 					} else {
 						$('#tr_captcha_npg_captcha_font_size').hide();
