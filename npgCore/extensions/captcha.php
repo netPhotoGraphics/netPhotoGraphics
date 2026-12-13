@@ -212,7 +212,11 @@ class captcha {
 		global $_HTML_cache;
 		$_HTML_cache->abortHTMLCache(true);
 		$captcha_len = getOption('npg_captcha_length');
-		$scale = 1 + getOption('npg_captcha_scale') / 10;
+		if (strtolower(getSuffix(getOption('npg_captcha_font')))) {
+			$scale = 1;
+		} else {
+			$scale = 1 + getOption('npg_captcha_scale') / 10;
+		}
 		$key = $this->getCaptchaKey();
 		$lettre = getOption('npg_captcha_string');
 		$numlettre = strlen($lettre) - 1;
