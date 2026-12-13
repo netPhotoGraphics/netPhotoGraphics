@@ -137,8 +137,10 @@ class ThemeOptions {
 				gettext('ZenPage Search Results') => array(
 						'key' => 'zpmas_zpsearchcount',
 						'type' => OPTION_TYPE_SLIDER,
-						'min' => 0,
-						'max' => 4,
+						'limits' => array(
+								'min' => 0,
+								'max' => 4
+						),
 						'order' => 11,
 						'desc' => gettext('If using Zenpage, enter the number of search results to display for each news and pages.  Default is 2 (4 total
 				possible).')),
