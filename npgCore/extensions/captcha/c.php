@@ -14,8 +14,12 @@ $cypher = preg_replace('/[^0-9a-f]/', '', sanitize(isset($_GET['i']) ? $_GET['i'
 
 $key = getOption('npg_captcha_key');
 $string = rc4($key, pack("H*", $cypher));
-$len = getOption('npg_captcha_length');
-$string = str_pad($string, $len - strlen($string), '*');
+if (isset($_GET['len'])) {
+	$len = $_GET['len'];
+} else {
+	$len = getOption('npg_captcha_length');
+}
+$string = str_pad($string, $len, '*');
 
 if (isset($_GET['f'])) {
 	$fontname = sanitize($_GET['f'], 3);

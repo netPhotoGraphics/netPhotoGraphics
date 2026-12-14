@@ -103,6 +103,7 @@ class captcha {
 			<?php echo $captcha['html']; ?>
 		</span>
 		<script>
+			var current_len = <?php echo intval(getOption('npg_captcha_npg_captcha_length')); ?>;
 			var current_scale = <?php echo intval(getOption('npg_captcha_scale')); ?>;
 			var path = '<?php echo $matches[1]; ?>';
 
@@ -114,6 +115,17 @@ class captcha {
 			}
 
 			window.addEventListener('load', function () {
+
+				const radios = document.querySelectorAll('input[type="radio"]');
+
+				radios.forEach((radio) => {
+					radio.addEventListener('change', (event) => {
+						current_len = event.target.value;
+						nbase = $('#npg_captcha_image_loc').html().replace(/len=[0-9]+/g, 'len=' + current_len);
+						$('#npg_captcha_image_loc').html(nbase);
+					});
+				});
+
 				if ($('#__npg_captcha_font_size').prop('disabled')) {
 					$('#tr_captcha_npg_captcha_font_size').hide();
 				} else {
@@ -123,6 +135,7 @@ class captcha {
 				$('#__npg_captcha_font').change(function () {
 					newpath = path + '&amp;f=' + $('#__npg_captcha_font').val() + '&amp;p=' + $('#__npg_captcha_font_size').val();
 					nbase = $('#npg_captcha_image_loc').html().replace(/src=".+?"/g, 'src="' + newpath + '"');
+					nbase = nbase.replace(/len=[0-9]+/g, 'len=' + current_len);
 					$('#npg_captcha_image_loc').html(nbase);
 
 					suffix = $('#__npg_captcha_font').val().split('.').pop().toLowerCase();
@@ -231,7 +244,7 @@ class captcha {
 		$code = sha1($cypher);
 		query('DELETE FROM ' . prefix('captcha') . ' WHERE `ptime`<' . (time() - 3600), false); // expired tickets
 		query("INSERT INTO " . prefix('captcha') . " (ptime, hash) VALUES (" . db_quote(time()) . "," . db_quote($code) . ")", false);
-		$html = $prompt . '<img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '&scale=' . $scale . '" alt="Code" />';
+		$html = $prompt . '<img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '&scale=' . $scale . '&len=' . $captcha_len . '" alt="Code" />';
 		$input = '<input type="text" id="code" name="code" class="captchainputbox" required />';
 		$hidden = '<input type="hidden" name="code_h" value="' . $code . '" />';
 		return array('input' => $input, 'html' => $html, 'hidden' => $hidden);
