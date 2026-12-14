@@ -711,5 +711,17 @@ if ($_imagick_present && (getOption('use_imagick') || !extension_loaded('gd'))) 
 		return $im;
 	}
 
+	/**
+	 * scales an image
+	 * @param image $im
+	 * @param float $factor
+	 */
+	function gl_imageScale($im, $factor) {
+		$h = $im->getImageHeight();
+		$w = $im->getImageWidth();
+		$im = $im->resizeImage(intval($w * $factor), intval($h * $factor), FILTER_POINT, 1);
+		return $im;
+	}
+
 }
 ?>

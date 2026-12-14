@@ -660,6 +660,17 @@ if (!function_exists('gl_graphicsLibInfo')) {
 			return imagecreatefromstring($string);
 		}
 
+		/**
+		 * scales an image
+		 * @param image $im
+		 * @param float $factor
+		 */
+		function gl_imageScale($im, $factor) {
+			$w = imagesx($im);
+			$im = imagescale($im, intval($w * $factor));
+			return $im;
+		}
+
 	}
 }
 ?>
