@@ -19,7 +19,7 @@ if (isset($_GET['len'])) {
 } else {
 	$len = getOption('npg_captcha_length');
 }
-$string = str_pad($string, $len, '*');
+$string = substr($string . $string, 0, $len);
 
 if (isset($_GET['f'])) {
 	$fontname = sanitize($_GET['f'], 3);
