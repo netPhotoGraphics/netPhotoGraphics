@@ -98,7 +98,6 @@ class captcha {
 	function handleOption($key, $cv) {
 		$captcha = $this->getCaptcha(NULL);
 		preg_match('/src=\"(.*?)\"/', $captcha['html'], $matches);
-		$captcha['html'] = str_replace('<br><label for="code" class="captcha_label"></label>', '', $captcha['html']);
 		?>
 		<span id="npg_captcha_image_loc">
 			<?php echo $captcha['html']; ?>
@@ -110,7 +109,7 @@ class captcha {
 			function captcha_scale(v) {
 				current_scale = v;
 				scale = 1 + v / 10;
-				nbase = $('#npg_captcha_image_loc').html().replace(/scale:.+;/g, 'scale: ' + scale + ';');
+				nbase = $('#npg_captcha_image_loc').html().replace(/scale=[0-9\.]+/g, 'scale=' + scale);
 				$('#npg_captcha_image_loc').html(nbase);
 			}
 
@@ -128,7 +127,7 @@ class captcha {
 
 					suffix = $('#__npg_captcha_font').val().split('.').pop().toLowerCase();
 					if (suffix == 'ttf') {
-						nbase = nbase.replace(/scale:.+;/g, 'scale: 1;');	//TTF use font size
+						nbase = nbase.replace(/scale=[0-9\.]+/g, 'scale=1');	//TTF use font size
 						$('#npg_captcha_image_loc').html(nbase);
 						$('#tr_captcha_npg_captcha_font_size').show();
 						$('#__npg_captcha_font_size').prop('disabled', '');
@@ -217,6 +216,9 @@ class captcha {
 		} else {
 			$scale = 1 + getOption('npg_captcha_scale') / 10;
 		}
+		if ($prompt) {
+			$prompt = '<label for="code" class="captcha_label">' . $prompt . '</label>';
+		}
 		$key = $this->getCaptchaKey();
 		$lettre = getOption('npg_captcha_string');
 		$numlettre = strlen($lettre) - 1;
@@ -229,7 +231,7 @@ class captcha {
 		$code = sha1($cypher);
 		query('DELETE FROM ' . prefix('captcha') . ' WHERE `ptime`<' . (time() - 3600), false); // expired tickets
 		query("INSERT INTO " . prefix('captcha') . " (ptime, hash) VALUES (" . db_quote(time()) . "," . db_quote($code) . ")", false);
-		$html = '<br><label for="code" class="captcha_label">' . $prompt . '</label><img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '" alt="Code" style="scale: ' . $scale . ';" />';
+		$html = $prompt . '<img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '&scale=' . $scale . '" alt="Code" />';
 		$input = '<input type="text" id="code" name="code" class="captchainputbox" required />';
 		$hidden = '<input type="hidden" name="code_h" value="' . $code . '" />';
 		return array('input' => $input, 'html' => $html, 'hidden' => $hidden);

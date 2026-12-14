@@ -81,6 +81,10 @@ for ($i = 0; $i < $len; $i++) {
 $rectangle = gl_colorAllocate($image, 48, 57, 85);
 gl_drawRectangle($image, 0, 0, $w - 1, $h - 1, $rectangle);
 
+if (isset($_GET['scale']) && $_GET['scale'] != 1) {
+	$image = gl_imageScale($image, $_GET['scale']);
+}
+
 gl_imageOutput($image, 'png', NULL);
 ?>
 
