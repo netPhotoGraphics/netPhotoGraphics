@@ -103,7 +103,7 @@ class captcha {
 			<?php echo $captcha['html']; ?>
 		</span>
 		<script>
-			var current_scale = <?php echo getOption('npg_captcha_scale'); ?>;
+			var current_scale = <?php echo intval(getOption('npg_captcha_scale')); ?>;
 			var path = '<?php echo $matches[1]; ?>';
 
 			function captcha_scale(v) {
