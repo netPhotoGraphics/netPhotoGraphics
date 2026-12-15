@@ -205,7 +205,7 @@ if (!function_exists('gl_graphicsLibInfo')) {
 		}
 
 		/**
-		 * resamples an image to a new copy
+		 * re-samples an image to a new copy
 		 *
 		 * @param resource $dst_image
 		 * @param resource $src_image
@@ -662,10 +662,10 @@ if (!function_exists('gl_graphicsLibInfo')) {
 
 		/**
 		 * scales an image
-		 * @param image $im
-		 * @param float $factor
+		 * @param image $im the image to scale
+		 * @param float $factor the scale factor
 		 */
-		function gl_imageScale($im, $factor) {
+		function gl_imageScale(&$im, $factor) {
 			$w = imagesx($im);
 			$im = imagescale($im, intval($w * $factor));
 			return $im;

@@ -347,7 +347,7 @@ if ($_imagick_present && (getOption('use_imagick') || !extension_loaded('gd'))) 
 	}
 
 	/**
-	 * Resamples an image to a new copy
+	 * Re-samples an image to a new copy
 	 *
 	 * @param Imagick $dst_image
 	 * @param Imagick $src_image
@@ -713,14 +713,13 @@ if ($_imagick_present && (getOption('use_imagick') || !extension_loaded('gd'))) 
 
 	/**
 	 * scales an image
-	 * @param image $im
-	 * @param float $factor
+	 * @param image $im the image to scale
+	 * @param float $factor the scale factor
 	 */
-	function gl_imageScale($im, $factor) {
-		$h = $im->getImageHeight();
+	function gl_imageScale(&$im, $factor) {
 		$w = $im->getImageWidth();
-		$im = $im->resizeImage(intval($w * $factor), intval($h * $factor), FILTER_POINT, 1);
-		return $im;
+		$rslt = $im->scaleImage(intval($w * $factor), 0);
+		return $rslt;
 	}
 
 }
