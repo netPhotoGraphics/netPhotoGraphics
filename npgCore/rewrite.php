@@ -195,7 +195,7 @@ function rewriteHandler() {
 					try {
 						eval('$definitions[$matches[1]] = ' . $matches [2] . ';');
 					} catch (Throwable $t) {
-						debugLog(sprintf(gettext('rewriteHandler:Error evaluating define: %1$s = %2$s;'), $matches[1], $matches [2]));
+						debugLog(sprintf(gettext('rewriteHandler: Error evaluating define: %1$s = %2$s;'), $matches[1], $matches [2]));
 					}
 				}
 			}
@@ -224,7 +224,7 @@ function getRules() {
 				eval('$v = ' . $special['rewrite'] . ';');
 			} catch (Throwable $t) {
 				$v = "'" . addslashes($special['rewrite']) . "'";
-				debugLog(sprintf(gettext('getRules:Error evaluating define: %1$s = %2$s;'), $special['definition'], $special['rewrite']));
+				debugLog(sprintf(gettext('getRules: Error evaluating define: %1$s = %2$s;'), $special['definition'], $special['rewrite']));
 			}
 			$definitions[$special['definition']] = $v;
 		}
@@ -254,7 +254,7 @@ if (isset($_conf_vars['special_pages'])) {
 			try {
 				eval('$_definitions[$definition[\'define\']]=' . $definition['define'] . ';');
 			} catch (Throwable $t) {
-				debugLog(sprintf(gettext('rewriteRules:Error evaluating define: %1$s = %2$s;'), $definition['define'], $definition['define']));
+				debugLog(sprintf(gettext('rewriteRules: Error evaluating define: %1$s = %2$s;'), $definition['define'], $definition['define']));
 			}
 		}
 	}
