@@ -246,7 +246,7 @@ function printAdminHeader($tab, $subtab = NULL) {
 			startingPosition = $('.navigation').position().top + 10;
 			// ===== Scroll to Top ====
 			$(window).scroll(function () {
-				var scroll = $(this).scrollTop()
+				var scroll = $(this).scrollTop();
 				if (scroll > startingPosition) {
 					$('.navigation').offset({top: scroll});
 				} else {
@@ -827,8 +827,13 @@ function printAdminHeader($tab, $subtab = NULL) {
 	<?php
 	if ($form) {
 		?>
-				$('form#form_options').attr("onreset", $('form#form_options').attr("onreset") + '$("#slider-<?php echo $postkey; ?>").slider("value", resetVal<?php echo $postkey; ?>);$("#<?php echo $postkey; ?>-handle").text(resetVal<?php echo $postkey; ?>);');
+				$('form#form_options').attr("onreset", $('form#form_options').attr("onreset") + '$("#slider-<?php echo $postkey; ?>").slider("value", resetVal<?php echo $postkey; ?>);');
 		<?php
+		if ($showValue) {
+			?>
+					$('form#form_options').attr("onreset", $('form#form_options').attr("onreset") + '$("#<?php echo $postkey; ?>-handle").text(resetVal<?php echo $postkey; ?>);');
+			<?php
+		}
 	}
 	?>
 			$(function () {
