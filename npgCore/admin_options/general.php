@@ -222,7 +222,7 @@ function getOptionContent() {
 									<?php echo INFORMATION_BLUE; ?>
 									<div class="option_desc_hidden">
 										<p><?php printf(gettext('Your server reports its time zone as: <code>%s</code>.'), $_server_timezone); ?></p>
-										<p><?php printf(ngettext('Your time zone offset is %d hour. If your time zone is different from the servers, select the correct time zone here.', 'Your time zone offset is: %d hours. If your time zone is different from the servers, select the correct time zone here.', $offset), $offset); ?></p>
+										<p><?php printf(ngettext('Your time zone offset is %d hour. If your time zone is different from the server’s, select the correct time zone here.', 'Your time zone offset is %d hours. If your time zone is different from the server’s, select the correct time zone here.', $offset), $offset); ?></p>
 									</div>
 								</span>
 							</td>

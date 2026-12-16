@@ -980,7 +980,7 @@ function getOptionContent() {
 								<div class="option_desc_hidden">
 									<?php echo $desc; ?>
 									<p class="notebox">
-										<?php echo gettext('<strong>NOTE:</strong> This option  applies only to JPEG format cached images.'); ?>
+										<?php echo gettext('<strong>NOTE:</strong> This option applies only to JPEG format cached images.'); ?>
 									</p>
 							</span>
 							</div>
