@@ -825,10 +825,7 @@ function printAdminHeader($tab, $subtab = NULL) {
 
 		<script>
 			var resetVal = $("#<?php echo $postkey; ?>").val();
-			$('form#form_options').attr("onreset", $('form#form_options').attr("onreset") + "reset<?php echo $postkey; ?>(resetVal);");
-			function reset<?php echo $postkey; ?>(v) {
-				$("#slider-<?php echo $postkey; ?>").slider("value", 0);
-			}
+			$('form#form_options').attr("onreset", $('form#form_options').attr("onreset") + '$("#slider-<?php echo $postkey; ?>").slider("value", 0);');
 			$(function () {
 				var handle = $("#<?php echo $postkey; ?>-handle");
 				$("#slider-<?php echo $postkey; ?>").slider({
