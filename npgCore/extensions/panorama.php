@@ -66,7 +66,7 @@ class panorama {
 	}
 
 	function handleOption($key, $v) {
-		putSlider('<span style="float:left">' . gettext('image left') . '</span><span style="float:right">' . gettext('image right') . '</span><br />', $key, 0, 100, $v, FALSE);
+		putSlider('<span style="float:left">' . gettext('image left') . '</span><span style="float:right">' . gettext('image right') . '</span><br />', $key, 0, 100, $v, FALSE, null, 'form_options');
 	}
 
 	static function head() {

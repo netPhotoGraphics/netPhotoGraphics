@@ -333,9 +333,9 @@ function getOptionContent() {
 					<tr class="optionSet">
 						<td class="option_name"><?php echo gettext("Image quality"); ?></td>
 						<td class="option_value">
-							<?php putSlider(gettext('normal image'), 'imagequality', 0, 100, getOption('image_quality')); ?>
-							<?php putSlider(gettext('<em>full</em> Image'), 'fullimagequality', 0, 100, getOption('full_image_quality')); ?>
-							<?php putSlider(gettext('thumbnail'), 'thumbquality', 0, 100, getOption('thumb_quality')); ?>
+							<?php putSlider(gettext('normal image'), 'imagequality', 0, 100, getOption('image_quality'), true, null, 'form_options'); ?>
+							<?php putSlider(gettext('<em>full</em> Image'), 'fullimagequality', 0, 100, getOption('full_image_quality'), true, null, 'form_options'); ?>
+							<?php putSlider(gettext('thumbnail'), 'thumbquality', 0, 100, getOption('thumb_quality'), true, null, 'form_options'); ?>
 						</td>
 						<td class="option_desc">
 							<span class="option_info">
@@ -424,7 +424,7 @@ function getOptionContent() {
 							</label>
 							</span>
 							<br />
-							<?php putSlider(gettext('amount'), 'sharpen_amount', 0, 100, getOption('sharpen_amount')); ?>
+							<?php putSlider(gettext('amount'), 'sharpen_amount', 0, 100, getOption('sharpen_amount'), true, null, 'form_options'); ?>
 
 							<table>
 								<tr class="optionSet">
@@ -741,7 +741,7 @@ function getOptionContent() {
 															 name="disclose_password"
 															 id="disclose_password"
 															 onclick="passwordClear('');
-																	 togglePassword('');" />
+																			 togglePassword('');" />
 															 <?php echo gettext('Show'); ?>
 											</label>
 

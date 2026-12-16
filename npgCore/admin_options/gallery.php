@@ -64,7 +64,7 @@ function getOptionContent() {
 	?>
 	<div id="tab_gallery" class="tabbox">
 		<form class="dirtylistening" onReset="toggle_passwords('', false);
-				setClean('form_options');" id="form_options" action="?action=saveoptions" method="post" autocomplete="off" >
+					setClean('form_options');" id="form_options" action="?action=saveoptions" method="post" autocomplete="off" >
 					<?php XSRFToken('saveoptions'); ?>
 			<input type="hidden" name="saveoptions" value="gallery" />
 			<input type="hidden" name="password_enabled" id="password_enabled" value="0" />
@@ -276,7 +276,7 @@ function getOptionContent() {
 												 name="disclose_password"
 												 id="disclose_password"
 												 onclick="passwordClear('');
-														 togglePassword('');" /><?php echo gettext('Show'); ?>
+																 togglePassword('');" /><?php echo gettext('Show'); ?>
 								</label>
 
 								<br />
@@ -337,7 +337,7 @@ function getOptionContent() {
 						<td class="option_value">
 							<?php
 							$max = min(CONCURRENCY_MAX, 60);
-							putSlider('', 'threadConcurrency', 0, $max, getOptionFromDB('THREAD_CONCURRENCY'));
+							putSlider('', 'threadConcurrency', 0, $max, getOptionFromDB('THREAD_CONCURRENCY'), true, null, 'form_options');
 							?>
 						</td>
 						<td class="option_desc">
