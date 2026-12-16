@@ -848,10 +848,11 @@ function printAdminHeader($tab, $subtab = NULL) {
 		<?php
 	}
 	?>
+						$('form#form_options').addClass("dirty");
 						$("#<?php echo $postkey; ?>").val(ui.value);
 	<?php
 	if ($onChange) {
-		echo "$onChange(ui.value);";
+		echo "$onChange(ui.value);\n";
 	}
 	?>
 					}
