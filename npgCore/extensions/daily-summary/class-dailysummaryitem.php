@@ -23,7 +23,7 @@ class DailySummaryItem extends Album {
 		$d1 = $dateValue . " 00:00:00";
 		$d2 = $dateValue . " 23:59:59";
 
-		$imageSql = "SELECT i.filename, i.date, i.mtime, i.title AS thumbtitle, a.folder AS folder, a.title AS albumtitle, a.show AS album_show, a.dynamic AS album_dynamic
+		$imageSql = "SELECT i.filename, i.date, i.mtime, i.title AS thumbtitle, a.folder AS folder, a.title AS albumtitle, a.show AS album_show
 			FROM " . prefix('images') . " AS i
 			INNER JOIN " . prefix('albums') . " AS a ON i.albumid = a.id
 			WHERE i.`date` >= \"$d1\" AND i.`date` < \"$d2\"

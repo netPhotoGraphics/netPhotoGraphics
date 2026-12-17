@@ -77,7 +77,19 @@ class devReleases {
 			$devVersion = $matches[1];
 			$npgVersion = preg_replace('~[^0-9,.]~', '', NETPHOTOGRAPHICS_VERSION_CONCISE);
 		}
-
+		$buttons[] = array(
+				'XSRFTag' => 'check_update',
+				'category' => gettext('Updates'),
+				'enable' => 1,
+				'button_text' => gettext('Check for updates'),
+				'formname' => 'check_update',
+				'action' => getAdminLink('admin.php') . '?action=check_update',
+				'icon' => CLOCKWISE_OPEN_CIRCLE_ARROW_GREEN,
+				'alt' => '',
+				'title' => gettext('Check for newer versions of netPhotoGraphics.'),
+				'hidden' => '<input type = "hidden" name = "action" value = "check_update" />',
+				'rights' => ADMIN_RIGHTS
+		);
 		if ($latest && version_compare(preg_replace('~[^0-9,.]~', '', $devVersion), $npgVersion, '>')) {
 			$buttons[] = array(
 					'XSRFTag' => 'install_update',
@@ -90,20 +102,6 @@ class devReleases {
 					'alt' => '',
 					'title' => sprintf(gettext('Download and install netPhotoGraphics development version %1$s on your site.'), $devVersion),
 					'hidden' => '<input type = "hidden" name = "action" value = "install_dev" />',
-					'rights' => ADMIN_RIGHTS
-			);
-		} else {
-			$buttons[] = array(
-					'XSRFTag' => 'check_update',
-					'category' => gettext('Updates'),
-					'enable' => 1,
-					'button_text' => gettext('Check for updates'),
-					'formname' => 'check_update',
-					'action' => getAdminLink('admin.php') . '?action=check_update',
-					'icon' => CLOCKWISE_OPEN_CIRCLE_ARROW_GREEN,
-					'alt' => '',
-					'title' => gettext('Check for newer versions of netPhotoGraphics.'),
-					'hidden' => '<input type = "hidden" name = "action" value = "check_update" />',
 					'rights' => ADMIN_RIGHTS
 			);
 		}

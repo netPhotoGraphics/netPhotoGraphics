@@ -14,8 +14,12 @@ $cypher = preg_replace('/[^0-9a-f]/', '', sanitize(isset($_GET['i']) ? $_GET['i'
 
 $key = getOption('npg_captcha_key');
 $string = rc4($key, pack("H*", $cypher));
-$len = getOption('npg_captcha_length');
-$string = str_pad($string, $len - strlen($string), '*');
+if (isset($_GET['len'])) {
+	$len = $_GET['len'];
+} else {
+	$len = getOption('npg_captcha_length');
+}
+$string = substr($string . $string, 0, $len);
 
 if (isset($_GET['f'])) {
 	$fontname = sanitize($_GET['f'], 3);
@@ -80,6 +84,10 @@ for ($i = 0; $i < $len; $i++) {
 
 $rectangle = gl_colorAllocate($image, 48, 57, 85);
 gl_drawRectangle($image, 0, 0, $w - 1, $h - 1, $rectangle);
+
+if (isset($_GET['scale']) && $_GET['scale'] != 1) {
+	gl_imageScale($image, $_GET['scale']);
+}
 
 gl_imageOutput($image, 'png', NULL);
 ?>

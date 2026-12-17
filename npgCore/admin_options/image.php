@@ -333,9 +333,9 @@ function getOptionContent() {
 					<tr class="optionSet">
 						<td class="option_name"><?php echo gettext("Image quality"); ?></td>
 						<td class="option_value">
-							<?php putSlider(gettext('normal image'), 'imagequality', 0, 100, getOption('image_quality')); ?>
-							<?php putSlider(gettext('<em>full</em> Image'), 'fullimagequality', 0, 100, getOption('full_image_quality')); ?>
-							<?php putSlider(gettext('thumbnail'), 'thumbquality', 0, 100, getOption('thumb_quality')); ?>
+							<?php putSlider(gettext('normal image'), 'imagequality', 0, 100, getOption('image_quality'), true, null, 'form_options'); ?>
+							<?php putSlider(gettext('<em>full</em> Image'), 'fullimagequality', 0, 100, getOption('full_image_quality'), true, null, 'form_options'); ?>
+							<?php putSlider(gettext('thumbnail'), 'thumbquality', 0, 100, getOption('thumb_quality'), true, null, 'form_options'); ?>
 						</td>
 						<td class="option_desc">
 							<span class="option_info">
@@ -424,7 +424,7 @@ function getOptionContent() {
 							</label>
 							</span>
 							<br />
-							<?php putSlider(gettext('amount'), 'sharpen_amount', 0, 100, getOption('sharpen_amount')); ?>
+							<?php putSlider(gettext('amount'), 'sharpen_amount', 0, 100, getOption('sharpen_amount'), true, null, 'form_options'); ?>
 
 							<table>
 								<tr class="optionSet">
@@ -637,7 +637,7 @@ function getOptionContent() {
 								<div class="option_desc_hidden">
 									<?php
 									echo gettext('If checked all image URIs will link to the image processor and the image cache will be disabled to browsers via an <em>.htaccess</em> file. Images are still cached but the image processor is used to serve the image rather than allowing the browser to fetch the file.') .
-									'<p class="notebox">' . gettext('<strong>WARNING	:</strong> This option adds significant overhead to <strong>each and every</strong> image reference! Some <em>JavaScript</em> and <em>Flash</em> based image handlers will not work with an image processor URI and are incompatible with this option.') . '</p>';
+									'<p class="notebox">' . gettext('<strong>WARNING:</strong> This option adds significant overhead to <strong>each and every</strong> image reference! Some <em>JavaScript</em> and <em>Flash</em> based image handlers will not work with an image processor URI and are incompatible with this option.') . '</p>';
 									?>
 								</div>
 							</span>
@@ -654,7 +654,7 @@ function getOptionContent() {
 								<div class="option_desc_hidden">
 									<?php
 									echo gettext('When enabled, the image processor will check album access credentials.') .
-									'<p class="notebox">' . gettext('<strong>WARNING	:</strong> This option adds memory overhead to image caching! You may be unable to cache some images depending on your server memory availability.') . '</p>';
+									'<p class="notebox">' . gettext('<strong>WARNING:</strong> This option adds memory overhead to image caching! You may be unable to cache some images depending on your server memory availability.') . '</p>';
 									?>
 								</div>
 							</span>
@@ -741,7 +741,7 @@ function getOptionContent() {
 															 name="disclose_password"
 															 id="disclose_password"
 															 onclick="passwordClear('');
-																	 togglePassword('');" />
+																			 togglePassword('');" />
 															 <?php echo gettext('Show'); ?>
 											</label>
 
@@ -980,7 +980,7 @@ function getOptionContent() {
 								<div class="option_desc_hidden">
 									<?php echo $desc; ?>
 									<p class="notebox">
-										<?php echo gettext('<strong>NOTE:</strong> This option  applies only to JPEG format cached images.'); ?>
+										<?php echo gettext('<strong>NOTE:</strong> This option applies only to JPEG format cached images.'); ?>
 									</p>
 							</span>
 							</div>

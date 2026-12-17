@@ -49,6 +49,7 @@ class captcha {
 			setOptionDefault('npg_captcha_font', '');
 			setOptionDefault('npg_captcha_length', 5);
 			setOptionDefault('npg_captcha_font_size', 30);
+			setOptionDefault('npg_captcha_scale', 0);
 			setOptionDefault('npg_captcha_key', sha1($_SERVER['HTTP_HOST'] . 'a9606420399a77387af2a4b541414ee5' . getUserIP()));
 			setOptionDefault('npg_captcha_string', 'abcdefghijkmnpqrstuvwxyz23456789ABCDEFGHJKLMNPQRSTUVWXYZ');
 		}
@@ -78,11 +79,17 @@ class captcha {
 						'desc' => gettext('The font to use for CAPTCHA characters.')),
 				gettext('CAPTCHA font size') => array('key' => 'npg_captcha_font_size', 'type' => OPTION_TYPE_NUMBER,
 						'limits' => array('min' => 20),
-						'order' => 3.5,
+						'order' => 4,
 						'disabled' => getSuffix(getOption('npg_captcha_font')) != 'ttf',
 						'desc' => gettext('The size to use if the font is scalable (<em>TTF</em> fonts.)')),
+				gettext('Scale image') => array('key' => 'npg_captcha_scale', 'type' => OPTION_TYPE_SLIDER,
+						'onChange' => 'captcha_scale',
+						'showValue' => false,
+						'limits' => array('min' => -5, 'max' => 19),
+						'order' => 5,
+						'desc' => gettext('Scale the captcha image.')),
 				'' => array('key' => 'npg_captcha_image', 'type' => OPTION_TYPE_CUSTOM,
-						'order' => 4,
+						'order' => 6,
 						'desc' => gettext('Sample CAPTCHA image'))
 		);
 		return $options;
@@ -96,18 +103,53 @@ class captcha {
 			<?php echo $captcha['html']; ?>
 		</span>
 		<script>
-
+			var current_len = <?php echo intval(getOption('npg_captcha_length')); ?>;
+			var current_scale = <?php echo intval(getOption('npg_captcha_scale')); ?>;
 			var path = '<?php echo $matches[1]; ?>';
+
+			function captcha_scale(v) {
+				current_scale = v;
+				scale = 1 + v / 10;
+				nbase = $('#npg_captcha_image_loc').html().replace(/scale=[0-9\.]+/g, 'scale=' + scale);
+				$('#npg_captcha_image_loc').html(nbase);
+			}
+
 			window.addEventListener('load', function () {
+
+				const radios = document.querySelectorAll('input[type="radio"]');
+
+				radios.forEach((radio) => {
+					radio.addEventListener('change', (event) => {
+						current_len = event.target.value;
+						nbase = $('#npg_captcha_image_loc').html().replace(/len=[0-9]+/g, 'len=' + current_len);
+						$('#npg_captcha_image_loc').html(nbase);
+					});
+				});
+
+				if ($('#__npg_captcha_font_size').prop('disabled')) {
+					$('#tr_captcha_npg_captcha_font_size').hide();
+				} else {
+					$('#tr_captcha_npg_captcha_scale').hide();
+				}
+
 				$('#__npg_captcha_font').change(function () {
 					newpath = path + '&amp;f=' + $('#__npg_captcha_font').val() + '&amp;p=' + $('#__npg_captcha_font_size').val();
 					nbase = $('#npg_captcha_image_loc').html().replace(/src=".+?"/g, 'src="' + newpath + '"');
+					nbase = nbase.replace(/len=[0-9]+/g, 'len=' + current_len);
 					$('#npg_captcha_image_loc').html(nbase);
+
 					suffix = $('#__npg_captcha_font').val().split('.').pop().toLowerCase();
 					if (suffix == 'ttf') {
+						nbase = nbase.replace(/scale=[0-9\.]+/g, 'scale=1');	//TTF use font size
+						$('#npg_captcha_image_loc').html(nbase);
+						$('#tr_captcha_npg_captcha_font_size').show();
 						$('#__npg_captcha_font_size').prop('disabled', '');
+						$('#tr_captcha_npg_captcha_scale').hide();
 					} else {
+						captcha_scale(current_scale);
+						$('#tr_captcha_npg_captcha_font_size').hide();
 						$('#__npg_captcha_font_size').prop('disabled', 'disabled');
+						$('#tr_captcha_npg_captcha_scale').show();
 					}
 				});
 				$('#__npg_captcha_font_size').change(function () {
@@ -182,6 +224,14 @@ class captcha {
 		global $_HTML_cache;
 		$_HTML_cache->abortHTMLCache(true);
 		$captcha_len = getOption('npg_captcha_length');
+		if (strtolower(getSuffix(getOption('npg_captcha_font'))) == 'ttf') {
+			$scale = 1;
+		} else {
+			$scale = 1 + getOption('npg_captcha_scale') / 10;
+		}
+		if ($prompt) {
+			$prompt = '<label for="code" class="captcha_label">' . $prompt . '</label>';
+		}
 		$key = $this->getCaptchaKey();
 		$lettre = getOption('npg_captcha_string');
 		$numlettre = strlen($lettre) - 1;
@@ -194,7 +244,7 @@ class captcha {
 		$code = sha1($cypher);
 		query('DELETE FROM ' . prefix('captcha') . ' WHERE `ptime`<' . (time() - 3600), false); // expired tickets
 		query("INSERT INTO " . prefix('captcha') . " (ptime, hash) VALUES (" . db_quote(time()) . "," . db_quote($code) . ")", false);
-		$html = '<label for="code" class="captcha_label">' . $prompt . '</label><img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '" alt="Code" />';
+		$html = $prompt . '<img id="captcha" src="' . WEBPATH . '/' . CORE_FOLDER . '/' . PLUGIN_FOLDER . '/captcha/c.php?i=' . $cypher . '&scale=' . $scale . '&len=' . $captcha_len . '" alt="Code" />';
 		$input = '<input type="text" id="code" name="code" class="captchainputbox" required />';
 		$hidden = '<input type="hidden" name="code_h" value="' . $code . '" />';
 		return array('input' => $input, 'html' => $html, 'hidden' => $hidden);

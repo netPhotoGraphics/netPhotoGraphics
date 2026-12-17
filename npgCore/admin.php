@@ -206,7 +206,7 @@ if (npg_loggedin()) { /* Display the admin pages. Do action handling first. */
 							}
 							purgeOption('getUpdates_lastCheck'); //	incase we missed the update
 							$class = 'errorbox';
-							$msg .= '<br /><br />' . gettext('The latest version may be downloded from the <a href="https://netPhotoGraphics.org">netPhotoGraphics</a> website.');
+							$msg .= '<br /><br />' . gettext('The latest version may be downloaded from the <a href="https://netPhotoGraphics.org">netPhotoGraphics</a> website.');
 							$msg .= '<br /><br />' . sprintf(gettext('Click on the <code>%1$s</code> button to download the release to your computer, FTP the zip file to your site, and revisit the overview page. Then there will be an <code>Install</code> button that will install the update.'), ARROW_DOWN_GREEN . 'netPhotoGraphics');
 							break;
 						}

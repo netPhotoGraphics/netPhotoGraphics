@@ -155,7 +155,6 @@ function printAdminHeader($tab, $subtab = NULL) {
 	?>
 
 				}, false);
-
 			</script>
 			<?php
 			npgFilters::apply('admin_head');
@@ -193,7 +192,6 @@ function printAdminHeader($tab, $subtab = NULL) {
 					})
 					var original_order = $('ul.page-list').nestedSortable('serialize');
 				}, false);
-
 			</script>
 			<!--Nested Sortables End-->
 			<?php
@@ -248,7 +246,7 @@ function printAdminHeader($tab, $subtab = NULL) {
 			startingPosition = $('.navigation').position().top + 10;
 			// ===== Scroll to Top ====
 			$(window).scroll(function () {
-				var scroll = $(this).scrollTop()
+				var scroll = $(this).scrollTop();
 				if (scroll > startingPosition) {
 					$('.navigation').offset({top: scroll});
 				} else {
@@ -806,7 +804,7 @@ function printAdminHeader($tab, $subtab = NULL) {
 	 * @param int $max
 	 * @param int $v current value
 	 */
-	function putSlider($text, $postkey, $min, $max, $v, $showValue = true) {
+	function putSlider($text, $postkey, $min, $max, $v, $showValue = true, $onChange = null, $form = null) {
 		?>
 		<style>
 			#<?php echo $postkey; ?>-handle {
@@ -820,11 +818,24 @@ function printAdminHeader($tab, $subtab = NULL) {
 		</style>
 		<span id="slider_display-<?php echo $postkey; ?>" class="slider">
 			<?php echo $text; ?>
-			<input type="hidden" id="<?php echo $postkey; ?>" name="<?php echo $postkey; ?>" size="2" value="<?php echo $v; ?>" onchange="$('#slider-<?php echo $postkey; ?>').slider('value', $('#<?php echo $postkey; ?>').val());"/>
+			<input type="hidden" id="<?php echo $postkey; ?>" name="<?php echo $postkey; ?>" size="2" value="<?php echo $v; ?>" />
 		</span>
 
 		<script>
+			var resetVal<?php echo $postkey; ?> = $("#<?php echo $postkey; ?>").val();
 
+	<?php
+	if ($form) {
+		?>
+				$('form#form_options').attr("onreset", $('form#form_options').attr("onreset") + '$("#slider-<?php echo $postkey; ?>").slider("value", resetVal<?php echo $postkey; ?>);');
+		<?php
+		if ($showValue) {
+			?>
+					$('form#form_options').attr("onreset", $('form#form_options').attr("onreset") + '$("#<?php echo $postkey; ?>-handle").text(resetVal<?php echo $postkey; ?>);');
+			<?php
+		}
+	}
+	?>
 			$(function () {
 				var handle = $("#<?php echo $postkey; ?>-handle");
 				$("#slider-<?php echo $postkey; ?>").slider({
@@ -848,13 +859,22 @@ function printAdminHeader($tab, $subtab = NULL) {
 							handle.text(ui.value);
 		<?php
 	}
+	if ($form) {
+		?>
+							$('form#<?php echo $form; ?>').addClass("dirty");
+		<?php
+	}
 	?>
 						$("#<?php echo $postkey; ?>").val(ui.value);
+	<?php
+	if ($onChange) {
+		echo "$onChange(ui.value);\n";
+	}
+	?>
 					}
 				});
 				$("#<?php echo $postkey; ?>").val($("#slider-<?php echo $postkey; ?>").slider("value"));
 			});
-
 		</script>
 		<div style="padding-top: 6px;">
 			<div id="slider-<?php echo $postkey; ?>">
@@ -1412,19 +1432,33 @@ function printAdminHeader($tab, $subtab = NULL) {
 											color: $('#__<?php echo $key; ?>').val()
 										});
 									}, false);
-
 								</script>
 								<input type="text" id="__<?php echo $key; ?>" name="<?php echo $postkey; ?>"	value="<?php echo $v; ?>" />
 							</td>
 							<?php
 							break;
 						case OPTION_TYPE_SLIDER:
-							$min = $row['min'];
-							$max = $row['max'];
+							if (array_key_exists('limits', $row)) {
+								$min = $row['limits']['min'];
+								$max = $row['limits']['max'];
+							} else {
+								$min = $row['min'];
+								$max = $row['max'];
+							}
+							if (isset($row['onChange'])) {
+								$onChange = $row['onChange'];
+							} else {
+								$onChange = null;
+							}
+							if (isset($row['showValue'])) {
+								$showValue = $row['showValue'];
+							} else {
+								$showValue = true;
+							}
 							?>
 							<td class="option_value" style="margin:0; padding:0">
 								<input type="hidden" name="<?php echo CUSTOM_OPTION_PREFIX . 'slider-' . $postkey; ?>" value="1" />
-								<?php putSlider('', $postkey, $min, $max, $v); ?>
+								<?php putSlider('', $postkey, $min, $max, $v, $showValue, $onChange, 'form_options'); ?>
 							</td>
 							<?php
 							break;
@@ -2692,7 +2726,6 @@ function printAdminHeader($tab, $subtab = NULL) {
 									}
 								});
 							});
-
 						</script>
 						<br class="clearall">
 						<p>
