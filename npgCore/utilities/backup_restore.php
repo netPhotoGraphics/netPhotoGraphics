@@ -642,7 +642,7 @@ if (isset($_GET['compression'])) {
 							<br />
 							<p>
 								<?php
-								printf(gettext('The backup facility creates database snapshots in the <code>%1$s</code> folder of your installation. These backups are named in according to the date and time the backup was taken. ' .
+								printf(gettext('The backup facility creates database snapshots in the <code>%1$s</code> folder of your installation. These backups are named according to the date and time the backup was taken. ' .
 																'The compression level goes from 0 (no compression) to 9 (maximum compression). Higher compression requires more processing and may not result in much space savings.'), BACKUPFOLDER);
 								?>
 							</p>
